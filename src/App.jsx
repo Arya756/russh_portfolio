@@ -359,7 +359,42 @@ export default function App() {
               <h2 className="text-[clamp(2rem,5vw,5rem)] text-ink">About me</h2>
               <p className="text-ink/80 text-sm md:text-base mt-2 font-light">Interior architecture student turning ideas into spaces people can use and feel. Drag to swing, tap to flip.</p>
             </div>
-            <LanyardBadge height="100vh" title="Ruchita Rani" subtitle="Interior Architecture · B.Des 2026" name="Ruchita Rani" role="Space Planning & Visualization" strapText="turning ideas into spaces" strapLabel="RUCHITA RANI · DESIGN 2026" strapColor="#35302a" inkColor="#35302a" cardColor="#fbf7ee" cardWidth={240} />
+            <LanyardBadge
+              height="100vh"
+              title="Ruchita Rani"
+              subtitle="Interior Architecture · B.Des 2026"
+              name="Ruchita Rani"
+              role="Space Planning & Visualization"
+              strapText="turning ideas into spaces"
+              strapLabel="RUCHITA RANI · DESIGN 2026"
+              strapColor="#35302a"
+              inkColor="#35302a"
+              cardColor="#fbf7ee"
+              cardWidth={240}
+              front={
+                <div className="relative h-full w-full flex flex-col items-center justify-between pt-8 pb-3 px-4 select-none" style={{ background: '#fbf7ee', color: '#35302a' }}>
+                  <div className="text-center w-full mt-1">
+                    <div style={{ fontFamily: "'Duality', sans-serif", fontWeight: 700, fontSize: '23px', lineHeight: 1.05, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                      Ruchita Rani
+                    </div>
+                    <div style={{ fontSize: '7.2px', marginTop: '5px', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.85, fontWeight: 600 }}>
+                      Interior Architecture • B.Des 2026
+                    </div>
+                  </div>
+                  <div className="flex-1 w-full flex items-end justify-center overflow-hidden pt-2">
+                    <img
+                      src="/MyDoodle-trimmed.png"
+                      alt="Ruchita Rani illustration"
+                      draggable={false}
+                      className="max-h-full max-w-full object-contain pointer-events-none"
+                    />
+                  </div>
+                </div>
+              }
+              back={
+                <div className="h-full w-full" style={{ background: '#fbf7ee' }} />
+              }
+            />
           </section>
 
           <section id="cv" className="sticky-section z-20 min-h-screen flex flex-col justify-center rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5" style={{ backgroundColor: '#E2B549' }}>
