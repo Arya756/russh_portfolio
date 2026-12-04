@@ -77,40 +77,13 @@ export default function DraftingCursor() {
 
   return (
     <>
-      <div ref={cursorRef} className="paw-cursor" aria-hidden="true">
-        <svg
-          className="paw-svg"
-          viewBox="0 0 40 40"
-          width="32"
-          height="32"
-          fill="none"
-        >
-          {/* Outer paw silhouette */}
-          <path
-            d="M20 35.5c-5.8 0-10.5-3.4-10.5-8.2 0-3.2 2.1-6.5 4.8-8.2 1.6-1 3.5-1.6 5.7-1.6s4.1.6 5.7 1.6c2.7 1.7 4.8 5 4.8 8.2 0 4.8-4.7 8.2-10.5 8.2Z"
-            fill="#fbf7ee"
-            stroke="#181424"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          {/* Toe beans outer shells */}
-          <ellipse cx="9.2" cy="17.2" rx="3.4" ry="4.4" transform="rotate(-18 9.2 17.2)" fill="#fbf7ee" stroke="#181424" strokeWidth="1.9" />
-          <ellipse cx="15.8" cy="11.2" rx="3.4" ry="4.6" transform="rotate(-6 15.8 11.2)" fill="#fbf7ee" stroke="#181424" strokeWidth="1.9" />
-          <ellipse cx="24.2" cy="11.2" rx="3.4" ry="4.6" transform="rotate(6 24.2 11.2)" fill="#fbf7ee" stroke="#181424" strokeWidth="1.9" />
-          <ellipse cx="30.8" cy="17.2" rx="3.4" ry="4.4" transform="rotate(18 30.8 17.2)" fill="#fbf7ee" stroke="#181424" strokeWidth="1.9" />
-
-          {/* Pink toe pads */}
-          <ellipse cx="9.2" cy="17.4" rx="1.7" ry="2.3" transform="rotate(-18 9.2 17.4)" className="paw-pad" />
-          <ellipse cx="15.8" cy="11.4" rx="1.7" ry="2.4" transform="rotate(-6 15.8 11.4)" className="paw-pad" />
-          <ellipse cx="24.2" cy="11.4" rx="1.7" ry="2.4" transform="rotate(6 24.2 11.4)" className="paw-pad" />
-          <ellipse cx="30.8" cy="17.4" rx="1.7" ry="2.3" transform="rotate(18 30.8 17.4)" className="paw-pad" />
-
-          {/* Main center pad */}
-          <path
-            d="M20 32.2c-3.5 0-6.2-1.8-6.2-4.3 0-1.9 1.6-4.2 3.5-5 .8-.3 1.7-.5 2.7-.5s1.9.2 2.7.5c1.9.8 3.5 3.1 3.5 5 0 2.5-2.7 4.3-6.2 4.3Z"
-            className="paw-pad"
-          />
-        </svg>
+      <div ref={cursorRef} className="mouse-img-cursor" aria-hidden="true">
+        <img
+          src="/mouse-cursor.png"
+          alt=""
+          draggable={false}
+          className="mouse-img"
+        />
       </div>
 
       <style>{`
@@ -121,12 +94,12 @@ export default function DraftingCursor() {
         }
 
         @media (hover: none), (pointer: coarse) {
-          .paw-cursor {
+          .mouse-img-cursor {
             display: none !important;
           }
         }
 
-        .paw-cursor {
+        .mouse-img-cursor {
           position: fixed;
           top: 0;
           left: 0;
@@ -138,29 +111,24 @@ export default function DraftingCursor() {
           will-change: transform;
         }
 
-        .paw-svg {
+        .mouse-img {
           display: block;
-          transform: translate(-10px, -6px) rotate(-18deg);
-          filter: drop-shadow(0 2px 5px rgba(24, 20, 36, 0.28));
-          transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-          transform-origin: center center;
+          width: 44px;
+          height: auto;
+          max-width: none;
+          /* Align nose of mouse with the actual click point */
+          transform: translate(-3px, -21px);
+          filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
+          transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+          transform-origin: 4px 22px;
         }
 
-        .paw-pad {
-          fill: #E4826A;
-          transition: fill 0.2s ease;
+        .mouse-img-cursor[data-hover="true"] .mouse-img {
+          transform: translate(-3px, -21px) scale(1.16) rotate(-5deg);
         }
 
-        .paw-cursor[data-hover="true"] .paw-svg {
-          transform: translate(-10px, -6px) rotate(-10deg) scale(1.18);
-        }
-
-        .paw-cursor[data-hover="true"] .paw-pad {
-          fill: #d96b50;
-        }
-
-        .paw-cursor[data-down="true"] .paw-svg {
-          transform: translate(-10px, -6px) rotate(-14deg) scale(0.88);
+        .mouse-img-cursor[data-down="true"] .mouse-img {
+          transform: translate(-3px, -21px) scale(0.9);
         }
       `}</style>
     </>
