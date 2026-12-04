@@ -118,13 +118,15 @@ export default function DraftingCursor() {
           </g>
 
           {/* Curly Tail */}
-          <path
-            d="M119 64 C128 58, 138 47, 154 47 C167 47, 174 55, 171 63 C168 70, 155 71, 149 77 C144 82, 147 92, 157 93 C165 94, 171 89, 169 83 C168 80, 164 79, 161 81"
-            stroke="#333333"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-            fill="none"
-          />
+          <g className="mouse-tail">
+            <path
+              d="M119 64 C128 58, 138 47, 154 47 C167 47, 174 55, 171 63 C168 70, 155 71, 149 77 C144 82, 147 92, 157 93 C165 94, 171 89, 169 83 C168 80, 164 79, 161 81"
+              stroke="#333333"
+              strokeWidth="6.5"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </g>
         </svg>
       </div>
 
@@ -173,6 +175,20 @@ export default function DraftingCursor() {
           animation: mouse-ear-twitch 2.8s ease-in-out 0.06s infinite;
         }
 
+        .mouse-tail {
+          transform-origin: 119px 64px;
+          animation: mouse-tail-sway 0.9s ease-in-out infinite alternate;
+        }
+
+        @keyframes mouse-tail-sway {
+          0% {
+            transform: rotate(-4deg);
+          }
+          100% {
+            transform: rotate(5deg);
+          }
+        }
+
         @keyframes mouse-ear-twitch {
           0%, 52%, 100% {
             transform: rotate(0deg);
@@ -201,6 +217,10 @@ export default function DraftingCursor() {
         .mouse-svg-cursor[data-hover="true"] .mouse-ear,
         .mouse-svg-cursor[data-hover="true"] .mouse-ear-inner {
           animation-duration: 1.4s;
+        }
+
+        .mouse-svg-cursor[data-hover="true"] .mouse-tail {
+          animation-duration: 0.55s;
         }
 
         .mouse-svg-cursor[data-down="true"] .mouse-svg {
