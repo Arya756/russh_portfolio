@@ -357,7 +357,6 @@ export default function App() {
             </div>
             <div className="absolute left-[clamp(2.5rem,8vw,8rem)] top-[clamp(2.5rem,5vw,4.5rem)] z-10 pointer-events-none max-w-xl md:max-w-2xl">
               <h2 className="text-[clamp(2rem,5vw,5rem)] text-ink">About me</h2>
-              <p className="text-ink/80 text-sm md:text-base mt-2 font-light">Interior architecture student turning ideas into spaces people can use and feel. Drag to swing, tap to flip.</p>
             </div>
             <LanyardBadge
               height="100vh"
