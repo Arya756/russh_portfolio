@@ -350,7 +350,7 @@ export default function App() {
                   alt=""
                   draggable={false}
                   loading="lazy"
-                  className={`absolute h-auto opacity-85 ${d.className || ''}`}
+                  className={`absolute h-auto opacity-45 ${d.className || ''}`}
                   style={d.style}
                 />
               ))}
