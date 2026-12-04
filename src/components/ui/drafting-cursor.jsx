@@ -77,13 +77,53 @@ export default function DraftingCursor() {
 
   return (
     <>
-      <div ref={cursorRef} className="mouse-img-cursor" aria-hidden="true">
-        <img
-          src="/mouse-cursor.png"
-          alt=""
-          draggable={false}
-          className="mouse-img"
-        />
+      <div ref={cursorRef} className="mouse-svg-cursor" aria-hidden="true">
+        <svg
+          className="mouse-svg"
+          viewBox="0 0 182 109"
+          width="46"
+          height="28"
+          fill="none"
+        >
+          {/* Animated Ear (anchored at base where it meets the head) */}
+          <g className="mouse-ear">
+            <ellipse
+              cx="46"
+              cy="22"
+              rx="16.5"
+              ry="20.5"
+              transform="rotate(8 46 22)"
+              fill="#333333"
+            />
+          </g>
+
+          {/* Mouse Body */}
+          <path
+            d="M8 85 C14 66, 30 42, 54 32 C78 22, 108 26, 120 46 C129 61, 125 84, 106 96 C84 106, 38 104, 12 96 C4 93, 3 89, 8 85 Z"
+            fill="#333333"
+          />
+
+          {/* Tiny Snout Tip */}
+          <ellipse cx="6" cy="89" rx="4" ry="3" fill="#333333" />
+
+          {/* White Eye */}
+          <circle cx="32" cy="74" r="4.2" fill="#ffffff" />
+
+          {/* White Teardrop Cutout on Body */}
+          <path
+            d="M57 62 C59 50, 74 43, 89 45 C98 46, 103 52, 101 60 C98 69, 82 74, 67 72 C59 71, 56 67, 57 62 Z"
+            fill="#ffffff"
+          />
+
+          {/* Curly Tail */}
+          <path
+            d="M119 64 C128 58, 138 47, 154 47 C167 47, 174 55, 171 63 C168 70, 155 71, 149 77 C144 82, 147 92, 157 93 C165 94, 171 89, 169 83 C168 80, 164 79, 161 81"
+            stroke="#333333"
+            strokeWidth="6.5"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </svg>
       </div>
 
       <style>{`
@@ -94,12 +134,12 @@ export default function DraftingCursor() {
         }
 
         @media (hover: none), (pointer: coarse) {
-          .mouse-img-cursor {
+          .mouse-svg-cursor {
             display: none !important;
           }
         }
 
-        .mouse-img-cursor {
+        .mouse-svg-cursor {
           position: fixed;
           top: 0;
           left: 0;
@@ -111,24 +151,52 @@ export default function DraftingCursor() {
           will-change: transform;
         }
 
-        .mouse-img {
+        .mouse-svg {
           display: block;
-          width: 44px;
-          height: auto;
-          max-width: none;
+          overflow: visible;
           /* Align nose of mouse with the actual click point */
-          transform: translate(-3px, -21px);
+          transform: translate(-3px, -22px);
           filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
           transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-          transform-origin: 4px 22px;
+          transform-origin: 4px 23px;
         }
 
-        .mouse-img-cursor[data-hover="true"] .mouse-img {
-          transform: translate(-3px, -21px) scale(1.16) rotate(-5deg);
+        .mouse-ear {
+          transform-origin: 46px 36px;
+          animation: mouse-ear-twitch 2.8s ease-in-out infinite;
         }
 
-        .mouse-img-cursor[data-down="true"] .mouse-img {
-          transform: translate(-3px, -21px) scale(0.9);
+        @keyframes mouse-ear-twitch {
+          0%, 52%, 100% {
+            transform: rotate(0deg);
+          }
+          58% {
+            transform: rotate(-11deg);
+          }
+          65% {
+            transform: rotate(7deg);
+          }
+          72% {
+            transform: rotate(-7deg);
+          }
+          79% {
+            transform: rotate(3deg);
+          }
+          85% {
+            transform: rotate(0deg);
+          }
+        }
+
+        .mouse-svg-cursor[data-hover="true"] .mouse-svg {
+          transform: translate(-3px, -22px) scale(1.16) rotate(-5deg);
+        }
+
+        .mouse-svg-cursor[data-hover="true"] .mouse-ear {
+          animation-duration: 1.4s;
+        }
+
+        .mouse-svg-cursor[data-down="true"] .mouse-svg {
+          transform: translate(-3px, -22px) scale(0.9);
         }
       `}</style>
     </>
