@@ -109,11 +109,13 @@ export default function DraftingCursor() {
           {/* White Eye */}
           <circle cx="32" cy="74" r="4.2" fill="#ffffff" />
 
-          {/* White Teardrop Cutout on Body */}
-          <path
-            d="M57 62 C59 50, 74 43, 89 45 C98 46, 103 52, 101 60 C98 69, 82 74, 67 72 C59 71, 56 67, 57 62 Z"
-            fill="#ffffff"
-          />
+          {/* White Foreground Ear */}
+          <g className="mouse-ear-inner">
+            <path
+              d="M57 62 C59 50, 74 43, 89 45 C98 46, 103 52, 101 60 C98 69, 82 74, 67 72 C59 71, 56 67, 57 62 Z"
+              fill="#ffffff"
+            />
+          </g>
 
           {/* Curly Tail */}
           <path
@@ -166,6 +168,11 @@ export default function DraftingCursor() {
           animation: mouse-ear-twitch 2.8s ease-in-out infinite;
         }
 
+        .mouse-ear-inner {
+          transform-origin: 60px 64px;
+          animation: mouse-ear-twitch 2.8s ease-in-out 0.06s infinite;
+        }
+
         @keyframes mouse-ear-twitch {
           0%, 52%, 100% {
             transform: rotate(0deg);
@@ -191,7 +198,8 @@ export default function DraftingCursor() {
           transform: translate(-3px, -22px) scale(1.16) rotate(-5deg);
         }
 
-        .mouse-svg-cursor[data-hover="true"] .mouse-ear {
+        .mouse-svg-cursor[data-hover="true"] .mouse-ear,
+        .mouse-svg-cursor[data-hover="true"] .mouse-ear-inner {
           animation-duration: 1.4s;
         }
 
