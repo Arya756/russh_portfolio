@@ -342,7 +342,7 @@ export default function App() {
           </section>
 
           <section id="about" className="sticky-section z-10 relative overflow-hidden text-ink rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5 min-h-screen" style={{ backgroundColor: '#B6C4A3', padding: 0 }}>
-            <div className="absolute inset-0 pointer-events-none select-none z-[5]" aria-hidden="true">
+            <div className="absolute inset-0 pointer-events-none select-none z-0" aria-hidden="true">
               {ABOUT_DOODLES.map((d) => (
                 <img
                   key={d.src}
@@ -356,6 +356,7 @@ export default function App() {
               ))}
             </div>
             <LanyardBadge
+              className="z-10"
               height="100vh"
               title="Ruchita Rani"
               subtitle="Interior Architecture · B.Des 2026"
