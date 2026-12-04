@@ -2,8 +2,6 @@ import { useEffect, useRef } from 'react'
 
 export default function DraftingCursor() {
   const cursorRef = useRef(null)
-  const coordsRef = useRef(null)
-  const tagRef = useRef(null)
 
   useEffect(() => {
     const el = cursorRef.current
@@ -12,8 +10,6 @@ export default function DraftingCursor() {
     let rafId = null
     let mouseX = -100
     let mouseY = -100
-    let currentX = -100
-    let currentY = -100
     let isVisible = false
     let isHovering = false
 
@@ -23,12 +19,9 @@ export default function DraftingCursor() {
 
       if (!isVisible) {
         isVisible = true
-        currentX = mouseX
-        currentY = mouseY
         el.style.opacity = '1'
       }
 
-      // Check if hovering over clickable or interactive element
       const target = e.target
       const interactive = !!(
         target &&
@@ -39,10 +32,15 @@ export default function DraftingCursor() {
       if (interactive !== isHovering) {
         isHovering = interactive
         el.dataset.hover = interactive ? 'true' : 'false'
-        if (tagRef.current) {
-          tagRef.current.textContent = interactive ? 'SELECT' : ''
-        }
       }
+    }
+
+    const onMouseDown = () => {
+      el.dataset.down = 'true'
+    }
+
+    const onMouseUp = () => {
+      el.dataset.down = 'false'
     }
 
     const onMouseLeave = () => {
@@ -56,26 +54,21 @@ export default function DraftingCursor() {
     }
 
     const render = () => {
-      // Smooth coordinate interpolation (60% lerp for snappy responsiveness)
-      currentX += (mouseX - currentX) * 0.65
-      currentY += (mouseY - currentY) * 0.65
-
       el.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`
-
-      if (coordsRef.current && isVisible) {
-        coordsRef.current.textContent = `${Math.round(mouseX)}, ${Math.round(mouseY)}`
-      }
-
       rafId = requestAnimationFrame(render)
     }
 
     window.addEventListener('mousemove', onMouseMove, { passive: true })
+    window.addEventListener('mousedown', onMouseDown, { passive: true })
+    window.addEventListener('mouseup', onMouseUp, { passive: true })
     document.addEventListener('mouseleave', onMouseLeave)
     document.addEventListener('mouseenter', onMouseEnter)
     rafId = requestAnimationFrame(render)
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('mousedown', onMouseDown)
+      window.removeEventListener('mouseup', onMouseUp)
       document.removeEventListener('mouseleave', onMouseLeave)
       document.removeEventListener('mouseenter', onMouseEnter)
       if (rafId) cancelAnimationFrame(rafId)
@@ -84,54 +77,56 @@ export default function DraftingCursor() {
 
   return (
     <>
-      <div ref={cursorRef} className="cad-cursor" aria-hidden="true">
-        {/* Architectural Crosshair Reticle */}
-        <div className="cad-crosshair">
-          {/* SVG for crisp, pixel-perfect rendering on retina screens */}
-          <svg
-            className="cad-reticle-svg"
-            viewBox="0 0 48 48"
-            width="48"
-            height="48"
-            fill="none"
-          >
-            {/* Center CAD pickbox square */}
-            <rect x="18" y="18" width="12" height="12" rx="0.5" className="cad-svg-box" />
-            <circle cx="24" cy="24" r="1.5" className="cad-svg-dot" />
+      <div ref={cursorRef} className="paw-cursor" aria-hidden="true">
+        <svg
+          className="paw-svg"
+          viewBox="0 0 40 40"
+          width="32"
+          height="32"
+          fill="none"
+        >
+          {/* Outer paw silhouette */}
+          <path
+            d="M20 35.5c-5.8 0-10.5-3.4-10.5-8.2 0-3.2 2.1-6.5 4.8-8.2 1.6-1 3.5-1.6 5.7-1.6s4.1.6 5.7 1.6c2.7 1.7 4.8 5 4.8 8.2 0 4.8-4.7 8.2-10.5 8.2Z"
+            fill="#fbf7ee"
+            stroke="#181424"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          {/* Toe beans outer shells */}
+          <ellipse cx="9.2" cy="17.2" rx="3.4" ry="4.4" transform="rotate(-18 9.2 17.2)" fill="#fbf7ee" stroke="#181424" strokeWidth="1.9" />
+          <ellipse cx="15.8" cy="11.2" rx="3.4" ry="4.6" transform="rotate(-6 15.8 11.2)" fill="#fbf7ee" stroke="#181424" strokeWidth="1.9" />
+          <ellipse cx="24.2" cy="11.2" rx="3.4" ry="4.6" transform="rotate(6 24.2 11.2)" fill="#fbf7ee" stroke="#181424" strokeWidth="1.9" />
+          <ellipse cx="30.8" cy="17.2" rx="3.4" ry="4.4" transform="rotate(18 30.8 17.2)" fill="#fbf7ee" stroke="#181424" strokeWidth="1.9" />
 
-            {/* Crosshair lines extending from the square pickbox */}
-            <line x1="2" y1="24" x2="18" y2="24" className="cad-svg-line" />
-            <line x1="30" y1="24" x2="46" y2="24" className="cad-svg-line" />
-            <line x1="24" y1="2" x2="24" y2="18" className="cad-svg-line" />
-            <line x1="24" y1="30" x2="24" y2="46" className="cad-svg-line" />
-          </svg>
-        </div>
+          {/* Pink toe pads */}
+          <ellipse cx="9.2" cy="17.4" rx="1.7" ry="2.3" transform="rotate(-18 9.2 17.4)" className="paw-pad" />
+          <ellipse cx="15.8" cy="11.4" rx="1.7" ry="2.4" transform="rotate(-6 15.8 11.4)" className="paw-pad" />
+          <ellipse cx="24.2" cy="11.4" rx="1.7" ry="2.4" transform="rotate(6 24.2 11.4)" className="paw-pad" />
+          <ellipse cx="30.8" cy="17.4" rx="1.7" ry="2.3" transform="rotate(18 30.8 17.4)" className="paw-pad" />
 
-        {/* CAD Trailing Coordinates Badge */}
-        <div className="cad-hud">
-          <span className="cad-coords" ref={coordsRef}>
-            0, 0
-          </span>
-          <span className="cad-tag" ref={tagRef} />
-        </div>
+          {/* Main center pad */}
+          <path
+            d="M20 32.2c-3.5 0-6.2-1.8-6.2-4.3 0-1.9 1.6-4.2 3.5-5 .8-.3 1.7-.5 2.7-.5s1.9.2 2.7.5c1.9.8 3.5 3.1 3.5 5 0 2.5-2.7 4.3-6.2 4.3Z"
+            className="paw-pad"
+          />
+        </svg>
       </div>
 
       <style>{`
-        /* Hide default OS cursor on non-touch screens */
         @media (hover: hover) and (pointer: fine) {
           *, *::before, *::after {
             cursor: none !important;
           }
         }
 
-        /* Hide custom CAD cursor on touchscreens / mobile */
         @media (hover: none), (pointer: coarse) {
-          .cad-cursor {
+          .paw-cursor {
             display: none !important;
           }
         }
 
-        .cad-cursor {
+        .paw-cursor {
           position: fixed;
           top: 0;
           left: 0;
@@ -143,105 +138,29 @@ export default function DraftingCursor() {
           will-change: transform;
         }
 
-        /* Center the reticle exactly on the cursor tip */
-        .cad-crosshair {
-          position: absolute;
-          left: -24px;
-          top: -24px;
-          width: 48px;
-          height: 48px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .cad-reticle-svg {
+        .paw-svg {
           display: block;
-          filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
-          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+          transform: translate(-10px, -6px) rotate(-18deg);
+          filter: drop-shadow(0 2px 5px rgba(24, 20, 36, 0.28));
+          transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transform-origin: center center;
         }
 
-        /* Hairlines with high contrast against both light and dark backgrounds */
-        .cad-svg-line {
-          stroke: #181424;
-          stroke-width: 1.5;
-          stroke-linecap: square;
-        }
-
-        .cad-svg-box {
-          stroke: #181424;
-          stroke-width: 1.35;
-          fill: none;
-          transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease, stroke-width 0.2s ease;
-          transform-origin: 24px 24px;
-        }
-
-        .cad-svg-dot {
+        .paw-pad {
           fill: #E4826A;
+          transition: fill 0.2s ease;
         }
 
-        /* Trailing CAD HUD with Coordinates */
-        .cad-hud {
-          position: absolute;
-          left: 14px;
-          top: 14px;
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          padding: 2.5px 6px;
-          background: rgba(22, 17, 30, 0.88);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          border-radius: 4px;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          font-family: ui-monospace, "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
-          font-size: 9.5px;
-          line-height: 1;
-          letter-spacing: 0.05em;
-          color: #ffee9b;
-          white-space: nowrap;
-          pointer-events: none;
+        .paw-cursor[data-hover="true"] .paw-svg {
+          transform: translate(-10px, -6px) rotate(-10deg) scale(1.18);
         }
 
-        .cad-coords {
-          font-variant-numeric: tabular-nums;
-          font-weight: 500;
+        .paw-cursor[data-hover="true"] .paw-pad {
+          fill: #d96b50;
         }
 
-        .cad-tag {
-          font-size: 8.5px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          color: #ffffff;
-          background: #E4826A;
-          padding: 1.5px 4.5px;
-          border-radius: 2px;
-          display: none;
-        }
-
-        /* Interactive Hover State when hovering over cards, buttons, links */
-        .cad-cursor[data-hover="true"] .cad-reticle-svg {
-          transform: scale(1.18);
-        }
-
-        .cad-cursor[data-hover="true"] .cad-svg-box {
-          transform: scale(1.25);
-          stroke: #E4826A;
-          stroke-width: 1.5;
-        }
-
-        .cad-cursor[data-hover="true"] .cad-svg-line {
-          stroke: #E4826A;
-        }
-
-        .cad-cursor[data-hover="true"] .cad-hud {
-          border-color: rgba(228, 130, 106, 0.4);
-          background: rgba(22, 17, 30, 0.95);
-        }
-
-        .cad-cursor[data-hover="true"] .cad-tag {
-          display: inline-block;
+        .paw-cursor[data-down="true"] .paw-svg {
+          transform: translate(-10px, -6px) rotate(-14deg) scale(0.88);
         }
       `}</style>
     </>
