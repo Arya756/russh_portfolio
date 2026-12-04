@@ -93,6 +93,27 @@ const PROJECTS = [
   },
 ]
 
+const ABOUT_DOODLES = [
+  // Left side (below the About me text, clear of the center lanyard card)
+  { src: "/doodles/trimmed/8yf.png", style: { top: "30%", left: "4%", width: "clamp(68px, 8vw, 120px)", transform: "rotate(-8deg)" } },
+  { src: "/doodles/trimmed/hg.png", style: { top: "34%", left: "20%", width: "clamp(52px, 5.5vw, 84px)", transform: "rotate(10deg)" }, className: "hidden sm:block" },
+  { src: "/doodles/trimmed/sd.png", style: { top: "48%", left: "7%", width: "clamp(60px, 6.8vw, 102px)", transform: "rotate(-12deg)" } },
+  { src: "/doodles/trimmed/5tf.png", style: { top: "52%", left: "22%", width: "clamp(62px, 7vw, 108px)", transform: "rotate(6deg)" }, className: "hidden md:block" },
+  { src: "/doodles/trimmed/juh.png", style: { top: "66%", left: "3%", width: "clamp(72px, 8.2vw, 124px)", transform: "rotate(-5deg)" } },
+  { src: "/doodles/trimmed/1qa.png", style: { top: "72%", left: "20%", width: "clamp(56px, 6.2vw, 94px)", transform: "rotate(14deg)" }, className: "hidden sm:block" },
+  { src: "/doodles/trimmed/4ed.png", style: { top: "83%", left: "11%", width: "clamp(36px, 4vw, 56px)", transform: "rotate(-15deg)" } },
+  { src: "/doodles/trimmed/98yt.png", style: { top: "80%", left: "25%", width: "clamp(64px, 7.2vw, 110px)", transform: "rotate(8deg)" }, className: "hidden lg:block" },
+  // Right side (clear of top-left text and center lanyard card)
+  { src: "/doodles/trimmed/xc.png", style: { top: "10%", right: "6%", width: "clamp(70px, 8vw, 122px)", transform: "rotate(7deg)" } },
+  { src: "/doodles/trimmed/ff.png", style: { top: "14%", right: "22%", width: "clamp(58px, 6.5vw, 98px)", transform: "rotate(-10deg)" }, className: "hidden md:block" },
+  { src: "/doodles/trimmed/utg.png", style: { top: "32%", right: "4%", width: "clamp(48px, 5.2vw, 80px)", transform: "rotate(12deg)" } },
+  { src: "/doodles/trimmed/htf.png", style: { top: "36%", right: "19%", width: "clamp(54px, 6vw, 90px)", transform: "rotate(-7deg)" }, className: "hidden sm:block" },
+  { src: "/doodles/trimmed/hgr.png", style: { top: "52%", right: "6%", width: "clamp(64px, 7vw, 106px)", transform: "rotate(5deg)" } },
+  { src: "/doodles/trimmed/rf.png", style: { top: "58%", right: "22%", width: "clamp(58px, 6.4vw, 96px)", transform: "rotate(-11deg)" }, className: "hidden md:block" },
+  { src: "/doodles/trimmed/hgvs.png", style: { top: "78%", right: "4%", width: "clamp(68px, 7.5vw, 114px)", transform: "rotate(-6deg)" } },
+  { src: "/doodles/trimmed/bv.png", style: { top: "82%", right: "21%", width: "clamp(46px, 5vw, 76px)", transform: "rotate(13deg)" }, className: "hidden sm:block" },
+]
+
 function getSectionScrollTop(id) {
   const sectionIds = ['home', 'about', 'cv', 'projects', 'contact']
   const cleanId = id.replace('#', '').toLowerCase()
@@ -321,6 +342,19 @@ export default function App() {
           </section>
 
           <section id="about" className="sticky-section z-10 relative overflow-hidden text-ink rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5 min-h-screen" style={{ backgroundColor: '#B6C4A3', padding: 0 }}>
+            <div className="absolute inset-0 pointer-events-none select-none z-[5]" aria-hidden="true">
+              {ABOUT_DOODLES.map((d) => (
+                <img
+                  key={d.src}
+                  src={d.src}
+                  alt=""
+                  draggable={false}
+                  loading="lazy"
+                  className={`absolute h-auto opacity-85 ${d.className || ''}`}
+                  style={d.style}
+                />
+              ))}
+            </div>
             <div className="absolute left-[clamp(2.5rem,8vw,8rem)] top-[clamp(2.5rem,5vw,4.5rem)] z-10 pointer-events-none max-w-xl md:max-w-2xl">
               <h2 className="text-[clamp(2rem,5vw,5rem)] text-ink">About me</h2>
               <p className="text-ink/80 text-sm md:text-base mt-2 font-light">Interior architecture student turning ideas into spaces people can use and feel. Drag to swing, tap to flip.</p>
