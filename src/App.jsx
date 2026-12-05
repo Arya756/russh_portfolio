@@ -94,24 +94,24 @@ const PROJECTS = [
 ]
 
 const ABOUT_DOODLES = [
-  // Left side (8 doodles evenly spread from top to bottom, clear of the center lanyard card)
-  { src: "/doodles/trimmed/8yf.png", style: { top: "7%", left: "5%", width: "clamp(72px, 8.5vw, 128px)", transform: "rotate(-8deg)" } },
-  { src: "/doodles/trimmed/hg.png", style: { top: "14%", left: "23%", width: "clamp(54px, 5.8vw, 88px)", transform: "rotate(10deg)" }, className: "hidden sm:block" },
-  { src: "/doodles/trimmed/sd.png", style: { top: "30%", left: "6%", width: "clamp(64px, 7.2vw, 108px)", transform: "rotate(-12deg)" } },
-  { src: "/doodles/trimmed/5tf.png", style: { top: "36%", left: "22%", width: "clamp(64px, 7.2vw, 110px)", transform: "rotate(6deg)" }, className: "hidden md:block" },
-  { src: "/doodles/trimmed/juh.png", style: { top: "55%", left: "4%", width: "clamp(74px, 8.5vw, 126px)", transform: "rotate(-5deg)" } },
-  { src: "/doodles/trimmed/1qa.png", style: { top: "62%", left: "22%", width: "clamp(58px, 6.4vw, 96px)", transform: "rotate(14deg)" }, className: "hidden sm:block" },
-  { src: "/doodles/trimmed/4ed.png", style: { top: "82%", left: "9%", width: "clamp(38px, 4.2vw, 60px)", transform: "rotate(-15deg)" } },
-  { src: "/doodles/trimmed/98yt.png", style: { top: "78%", left: "23%", width: "clamp(66px, 7.4vw, 112px)", transform: "rotate(8deg)" }, className: "hidden lg:block" },
-  // Right side (8 doodles evenly spread from top to bottom, clear of the center lanyard card)
-  { src: "/doodles/trimmed/xc.png", style: { top: "8%", right: "5%", width: "clamp(72px, 8.4vw, 126px)", transform: "rotate(7deg)" } },
-  { src: "/doodles/trimmed/ff.png", style: { top: "14%", right: "23%", width: "clamp(60px, 6.8vw, 102px)", transform: "rotate(-10deg)" }, className: "hidden md:block" },
-  { src: "/doodles/trimmed/utg.png", style: { top: "31%", right: "5%", width: "clamp(50px, 5.5vw, 84px)", transform: "rotate(12deg)" } },
-  { src: "/doodles/trimmed/htf.png", style: { top: "36%", right: "21%", width: "clamp(56px, 6.2vw, 94px)", transform: "rotate(-7deg)" }, className: "hidden sm:block" },
-  { src: "/doodles/trimmed/hgr.png", style: { top: "53%", right: "6%", width: "clamp(64px, 7.2vw, 108px)", transform: "rotate(5deg)" } },
-  { src: "/doodles/trimmed/rf.png", style: { top: "60%", right: "23%", width: "clamp(60px, 6.6vw, 98px)", transform: "rotate(-11deg)" }, className: "hidden md:block" },
-  { src: "/doodles/trimmed/hgvs.png", style: { top: "80%", right: "5%", width: "clamp(70px, 7.8vw, 118px)", transform: "rotate(-6deg)" } },
-  { src: "/doodles/trimmed/bv.png", style: { top: "82%", right: "22%", width: "clamp(48px, 5.2vw, 78px)", transform: "rotate(13deg)" }, className: "hidden sm:block" },
+  // Left side (organic non-linear scatter)
+  { src: "/doodles/trimmed/8yf.png", style: { top: "6%", left: "3%", width: "clamp(54px, 6.4vw, 96px)", transform: "rotate(-14deg)" } },
+  { src: "/doodles/trimmed/hg.png", style: { top: "19%", left: "16%", width: "clamp(40px, 4.35vw, 66px)", transform: "rotate(19deg)" }, className: "hidden sm:block" },
+  { src: "/doodles/trimmed/4ed.png", style: { top: "9%", left: "31%", width: "clamp(28px, 3.15vw, 45px)", transform: "rotate(-24deg)" }, className: "hidden md:block" },
+  { src: "/doodles/trimmed/sd.png", style: { top: "37%", left: "8%", width: "clamp(48px, 5.4vw, 81px)", transform: "rotate(11deg)" } },
+  { src: "/doodles/trimmed/5tf.png", style: { top: "29%", left: "26%", width: "clamp(48px, 5.4vw, 82px)", transform: "rotate(-17deg)" }, className: "hidden md:block" },
+  { src: "/doodles/trimmed/juh.png", style: { top: "58%", left: "2%", width: "clamp(55px, 6.4vw, 94px)", transform: "rotate(7deg)" } },
+  { src: "/doodles/trimmed/1qa.png", style: { top: "51%", left: "19%", width: "clamp(44px, 4.8vw, 72px)", transform: "rotate(23deg)" }, className: "hidden sm:block" },
+  { src: "/doodles/trimmed/98yt.png", style: { top: "76%", left: "12%", width: "clamp(50px, 5.55vw, 84px)", transform: "rotate(-9deg)" } },
+  // Right side (organic non-linear scatter)
+  { src: "/doodles/trimmed/xc.png", style: { top: "7%", right: "14%", width: "clamp(54px, 6.3vw, 94px)", transform: "rotate(-12deg)" } },
+  { src: "/doodles/trimmed/ff.png", style: { top: "15%", right: "3%", width: "clamp(45px, 5.1vw, 76px)", transform: "rotate(16deg)" } },
+  { src: "/doodles/trimmed/utg.png", style: { top: "24%", right: "29%", width: "clamp(38px, 4.1vw, 63px)", transform: "rotate(-21deg)" }, className: "hidden md:block" },
+  { src: "/doodles/trimmed/htf.png", style: { top: "39%", right: "11%", width: "clamp(42px, 4.65vw, 70px)", transform: "rotate(9deg)" }, className: "hidden sm:block" },
+  { src: "/doodles/trimmed/hgr.png", style: { top: "49%", right: "2%", width: "clamp(48px, 5.4vw, 81px)", transform: "rotate(-6deg)" } },
+  { src: "/doodles/trimmed/rf.png", style: { top: "59%", right: "24%", width: "clamp(45px, 4.95vw, 74px)", transform: "rotate(18deg)" }, className: "hidden sm:block" },
+  { src: "/doodles/trimmed/hgvs.png", style: { top: "82%", right: "7%", width: "clamp(52px, 5.85vw, 88px)", transform: "rotate(-15deg)" } },
+  { src: "/doodles/trimmed/bv.png", style: { top: "74%", right: "32%", width: "clamp(36px, 3.9vw, 58px)", transform: "rotate(24deg)" }, className: "hidden lg:block" },
 ]
 
 function getSectionScrollTop(id) {
@@ -343,16 +343,24 @@ export default function App() {
 
           <section id="about" className="sticky-section z-10 relative overflow-hidden text-ink rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5 min-h-screen" style={{ backgroundColor: '#B6C4A3', padding: 0 }}>
             <div className="absolute inset-0 pointer-events-none select-none z-0" aria-hidden="true">
-              {ABOUT_DOODLES.map((d) => (
-                <img
+              {ABOUT_DOODLES.map((d, i) => (
+                <div
                   key={d.src}
-                  src={d.src}
-                  alt=""
-                  draggable={false}
-                  loading="lazy"
-                  className={`absolute h-auto opacity-45 ${d.className || ''}`}
+                  className={`absolute ${d.className || ''}`}
                   style={d.style}
-                />
+                >
+                  <img
+                    src={d.src}
+                    alt=""
+                    draggable={false}
+                    loading="lazy"
+                    className="w-full h-auto opacity-45 doodle-float"
+                    style={{
+                      animationDuration: `${3.2 + (i % 5) * 0.45}s`,
+                      animationDelay: `${-(i * 0.55)}s`,
+                    }}
+                  />
+                </div>
               ))}
             </div>
             <LanyardBadge
@@ -369,7 +377,7 @@ export default function App() {
               cardColor="#fbf7ee"
               cardWidth={240}
               front={
-                <div className="relative h-full w-full flex flex-col items-center justify-between pt-8 pb-3 px-4 select-none" style={{ background: '#fbf7ee', color: '#35302a' }}>
+                <div className="relative h-full w-full flex flex-col items-center justify-between pt-8 pb-3 px-4 select-none" style={{ background: '#fbf7ee', color: '#35302a', borderRadius: '14.4px' }}>
                   <div className="text-center w-full mt-1">
                     <div style={{ fontFamily: "'Duality', sans-serif", fontWeight: 700, fontSize: '23px', lineHeight: 1.05, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
                       Ruchita Rani
@@ -378,18 +386,54 @@ export default function App() {
                       Interior Architecture • B.Des 2026
                     </div>
                   </div>
-                  <div className="flex-1 w-full flex items-end justify-center overflow-hidden pt-2">
-                    <img
-                      src="/MyDoodle-trimmed.png"
-                      alt="Ruchita Rani illustration"
-                      draggable={false}
-                      className="max-h-full max-w-full object-contain pointer-events-none"
-                    />
+                  <div className="flex-1 w-full flex items-end justify-center pt-2">
+                    <div className="pingu-illustration relative h-full max-w-full aspect-[629/799]">
+                      <img
+                        src="/MyDoodle-trimmed.png"
+                        alt="Ruchita Rani illustration"
+                        draggable={false}
+                        className="h-full w-full object-contain pointer-events-none"
+                      />
+                      {/* Hover zone over Pingu */}
+                      <div
+                        className="pingu-hitbox absolute z-20 cursor-pointer"
+                        style={{ left: '41%', top: '41%', width: '30%', height: '26%' }}
+                      >
+                        <div className="pingu-note pointer-events-none">
+                          <span className="pingu-note-text">
+                            Hi, I am Pingu!
+                            <br />
+                            Have a nice day
+                          </span>
+                        </div>
+                        <svg
+                          className="pingu-arrow pointer-events-none"
+                          viewBox="0 0 116 38"
+                          width="116"
+                          height="38"
+                          fill="none"
+                        >
+                          <path
+                            d="M112 8 C76 5, 38 14, 5 30"
+                            stroke="#35302a"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d="M13 30 L4 31 L7 22"
+                            stroke="#35302a"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                    </div>
                   </div>
                 </div>
               }
               back={
-                <div className="h-full w-full" style={{ background: '#fbf7ee' }} />
+                <div className="h-full w-full" style={{ background: '#fbf7ee', borderRadius: '14.4px' }} />
               }
             />
           </section>
@@ -610,6 +654,68 @@ export default function App() {
             width: 100%;
             height: auto;
             margin: 0.5rem auto 2rem;
+          }
+
+          /* Pingu handwritten sideways hover note + arrow */
+          .pingu-note {
+            position: absolute;
+            left: 248%;
+            top: -22%;
+            width: max-content;
+            font-family: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 0.96;
+            color: #35302a;
+            white-space: nowrap;
+            opacity: 0;
+            transform: rotate(-6deg) translate(-6px, 4px) scale(0.92);
+            transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 40;
+          }
+          .pingu-note-text {
+            display: block;
+            text-align: center;
+          }
+          .pingu-arrow {
+            position: absolute;
+            left: 58%;
+            top: -8%;
+            overflow: visible;
+            opacity: 0;
+            transform: translate(-4px, 2px) scale(0.92);
+            transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 40;
+          }
+          .pingu-hitbox:hover .pingu-note {
+            opacity: 1;
+            transform: rotate(-6deg) translate(0, 0) scale(1);
+          }
+          .pingu-hitbox:hover .pingu-arrow {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+          }
+
+          /* Gentle in-place motion for About me doodles */
+          .doodle-float {
+            animation: doodle-float 3.8s ease-in-out infinite alternate;
+            will-change: transform;
+          }
+          @keyframes doodle-float {
+            0% {
+              transform: translate3d(0, -3px, 0) rotate(-2.2deg);
+            }
+            50% {
+              transform: translate3d(2px, 1px, 0) rotate(1.2deg);
+            }
+            100% {
+              transform: translate3d(-1px, 3px, 0) rotate(2.4deg);
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .doodle-float {
+              animation: none;
+            }
           }
         `}</style>
       </div>

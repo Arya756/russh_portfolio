@@ -526,7 +526,7 @@ export default function LanyardBadge({
     position: "absolute",
     inset: 0,
     borderRadius: cw * 0.06,
-    overflow: "hidden",
+    overflow: "visible",
     backfaceVisibility: "hidden",
     WebkitBackfaceVisibility: "hidden",
     boxShadow: "0 18px 40px -12px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.2)",
@@ -537,6 +537,7 @@ export default function LanyardBadge({
       style={{
         position: "absolute",
         inset: 0,
+        borderRadius: cw * 0.06,
         pointerEvents: "none",
         background:
           "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%) var(--lyd-shine, 50%) 0 / 250% 100% no-repeat, rgba(0,0,0,var(--lyd-dim, 0))",
