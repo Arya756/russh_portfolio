@@ -446,8 +446,8 @@ export default function App() {
           >
             <div className="w-full max-w-[1320px] mx-auto flex-1 flex flex-col justify-between font-mono text-[#23201b]">
               {/* Top Rule + Hero Header Row */}
-              <div className="border-t border-b border-[#23201b]/30 py-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-6 flex items-center gap-4">
+              <div className="cv-print-header border-t border-b border-[#23201b]/30 py-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div className="cv-col-6 md:col-span-6 flex items-center gap-4">
                   <h2
                     className="text-[clamp(2.8rem,5.2vw,4.5rem)] leading-[0.88] tracking-[-0.03em] text-[#283B2A] m-0"
                     style={{ fontFamily: "'Duality', 'Jost', sans-serif" }}
@@ -458,7 +458,7 @@ export default function App() {
                   </h2>
                 </div>
 
-                <div className="md:col-span-6 space-y-2.5">
+                <div className="cv-col-6 md:col-span-6 space-y-2.5">
                   <p className="font-sans font-medium text-[clamp(1rem,1.45vw,1.25rem)] leading-[1.3] text-[#283B2A] m-0 max-w-none">
                     I&apos;m an Interior Architecture student designing thoughtful spaces people can use and feel.
                   </p>
@@ -472,8 +472,8 @@ export default function App() {
               </div>
 
               {/* Middle Row: Skills & Software Pill Tags */}
-              <div className="border-b border-[#23201b]/30 py-4 grid grid-cols-1 md:grid-cols-12 gap-6">
-                <div className="md:col-span-7">
+              <div className="cv-print-pills border-b border-[#23201b]/30 py-4 grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div className="cv-col-7 md:col-span-7">
                   <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.6rem' }}>
                     Skills (Design, Spatial &amp; Technical)
                   </h3>
@@ -502,7 +502,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="md:col-span-5 min-w-0">
+                <div className="cv-col-5 md:col-span-5 min-w-0">
                   <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.45rem' }}>
                     Software &amp; Digital Tools
                   </h3>
@@ -511,12 +511,13 @@ export default function App() {
               </div>
 
               {/* Main Body Row: Experience | Education & Achievement */}
-              <div className="py-5 grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1 items-start">
+              <div className="cv-print-body py-5 grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1 items-start">
                 {/* Experience & Leadership */}
-                <div className="lg:col-span-7">
-                  <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.75rem' }}>
-                    Experience &amp; Leadership
-                  </h3>
+                <div className="cv-col-7 lg:col-span-7 flex flex-col justify-between h-full">
+                  <div>
+                    <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.75rem' }}>
+                      Experience &amp; Leadership
+                    </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 items-start">
                     {[
                       [
@@ -577,10 +578,20 @@ export default function App() {
                       </div>
                     ))}
                   </div>
+                  </div>
+                  <div className="cv-download-link mt-6 mb-4 flex justify-start">
+                    <a
+                      href="/cv.pdf"
+                      download="Ruchita-Rani-CV.pdf"
+                      className="text-[12px] font-mono text-[#B93B2B] font-semibold hover:underline underline-offset-2"
+                    >
+                      Download CV (PDF) ↗
+                    </a>
+                  </div>
                 </div>
 
                 {/* Education & Achievement */}
-                <div className="lg:col-span-5 space-y-6">
+                <div className="cv-col-5 lg:col-span-5 space-y-6">
                   <div>
                     <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.75rem' }}>
                       Education
@@ -625,20 +636,16 @@ export default function App() {
                   </div>
 
                   {/* Achievement */}
-                  <div className="border-t border-[#23201b]/20 pt-4">
-                    <div className="grid grid-cols-12 gap-x-3 items-start">
-                      <span className="col-span-4 text-[11.5px] font-semibold text-[#B93B2B] pt-0.5">
-                        Achievement
-                      </span>
-                      <div className="col-span-8">
-                        <strong className="block font-sans text-[13px] font-semibold text-[#283B2A]">
-                          6th rank nationally
-                        </strong>
-                        <p className="font-sans text-[11.5px] leading-[1.45] text-[#23201b]/85 mt-1 m-0 max-w-none">
-                          Godrej Design Lab Campus Connect, national competition. Developed Helioshield, a smart façade system using modular panels and solar-responsive mechanisms, an innovative solution for urban heat and building performance.
-                        </p>
-                      </div>
-                    </div>
+                  <div className="bg-g2 text-ivory p-4 md:p-5 rounded-lg">
+                    <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-ivory/80 mb-1.5">
+                      Achievement
+                    </span>
+                    <strong className="block font-serif text-[1.45rem] leading-[1.1] text-ivory mb-2">
+                      6th rank nationally
+                    </strong>
+                    <p className="font-sans text-[11.5px] leading-[1.45] text-ivory/90 m-0 max-w-none">
+                      Godrej Design Lab Campus Connect, national competition. Developed Helioshield, a smart façade system using modular panels and solar-responsive mechanisms, an innovative solution for urban heat and building performance.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -647,13 +654,6 @@ export default function App() {
               <div className="border-t border-[#23201b]/30 pt-3 flex items-center justify-between flex-wrap gap-3 text-[11px] text-[#23201b]/75">
                 <span>Ruchita Rani</span>
                 <span className="uppercase tracking-widest">Resume</span>
-                <a
-                  href="/cv.pdf"
-                  download
-                  className="text-[#B93B2B] font-semibold hover:underline underline-offset-2"
-                >
-                  Download CV (PDF) ↗
-                </a>
               </div>
             </div>
           </section>
@@ -892,6 +892,79 @@ export default function App() {
           @media (prefers-reduced-motion: reduce) {
             .doodle-float {
               animation: none;
+            }
+          }
+
+          @media print {
+            @page {
+              size: A4 landscape;
+              margin: 0;
+            }
+            html, body {
+              width: 100% !important;
+              background: #E2B549 !important;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            header,
+            .mouse-svg-cursor,
+            #home,
+            #about,
+            #projects,
+            #contact,
+            .cv-download-link {
+              display: none !important;
+            }
+            #cv {
+              position: static !important;
+              opacity: 1 !important;
+              width: 100% !important;
+              height: 100vh !important;
+              min-height: 100vh !important;
+              border-radius: 0 !important;
+              box-shadow: none !important;
+              border: none !important;
+              padding: 1.5rem 2.25rem !important;
+              overflow: hidden !important;
+            }
+            .cv-print-header,
+            .cv-print-pills,
+            .cv-print-body {
+              display: grid !important;
+              grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+            }
+            .cv-col-5 {
+              grid-column: span 5 / span 5 !important;
+            }
+            .cv-col-6 {
+              grid-column: span 6 / span 6 !important;
+            }
+            .cv-col-7 {
+              grid-column: span 7 / span 7 !important;
+            }
+            .software-marquee-wrap {
+              mask-image: none !important;
+              -webkit-mask-image: none !important;
+              overflow: visible !important;
+            }
+            .software-marquee-track {
+              transform: none !important;
+              width: 100% !important;
+              flex-wrap: wrap !important;
+              justify-content: flex-start !important;
+              gap: 0.45rem 0.85rem !important;
+            }
+            .software-marquee-item {
+              padding: 2px 3px !important;
+            }
+            .software-marquee-item img {
+              height: 1.65rem !important;
+            }
+            .software-marquee-item span {
+              font-size: 9px !important;
+            }
+            .software-marquee-item:nth-child(n + 10) {
+              display: none !important;
             }
           }
         `}</style>
