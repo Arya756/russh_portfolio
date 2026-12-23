@@ -504,17 +504,64 @@ export default function App() {
                   </div>
                 </div>
               </div>
+              {/* Skills */}
               <div className="md:col-span-4 border-t border-g1 pt-4">
-                <h3 className="text-2xl mb-4 text-g2">Skills</h3>
-                <ul className="list-none m-0 p-0 space-y-2">
-                  {['Space planning', 'Visualization', 'Layout development', 'Concept development', 'Mood boards', 'Basic knowledge of materials, finishes and lighting'].map(s => <li key={s}>{s}</li>)}
-                </ul>
+                <h3 className="text-2xl text-g2" style={{ marginBottom: '0.85rem' }}>Skills</h3>
+                <div className="grid grid-cols-2 gap-5 text-[13.5px] leading-[1.45]">
+                  <div>
+                    <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">Design &amp; Spatial Skills</h4>
+                    <ul className="list-disc pl-4 m-0 space-y-1">
+                      {[
+                        'Spatial planning',
+                        'Concept development',
+                        'Space optimisation',
+                        'Material and finish selection',
+                        'Mood board development',
+                        'Lighting concepts',
+                      ].map(s => <li key={s}>{s}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">Technical Skills</h4>
+                    <ul className="list-disc pl-4 m-0 space-y-1">
+                      {[
+                        '2D drafting',
+                        'Architectural representation',
+                        '3D modelling',
+                        '3D visualisation',
+                        'Physical model making',
+                        'Technical drawing',
+                      ].map(s => <li key={s}>{s}</li>)}
+                    </ul>
+                  </div>
+                </div>
               </div>
+
+              {/* Software & Digital Tools */}
               <div className="md:col-span-4 border-t border-g1 pt-4">
-                <h3 className="text-2xl mb-4 text-g2">Software</h3>
-                <ul className="list-none m-0 p-0 columns-2 gap-8 space-y-1">
-                  {['AutoCAD', 'Twinmotion', 'Rhino', 'Unreal Engine', 'Canva', 'ZBrush', 'Photoshop', 'Figma'].map(s => <li key={s} className="break-inside-avoid">{s}</li>)}
-                </ul>
+                <h3 className="text-2xl text-g2" style={{ marginBottom: '0.85rem' }}>Software &amp; Digital Tools</h3>
+                <div className="grid grid-cols-2 gap-5 text-[13.5px] leading-[1.45]">
+                  <div>
+                    <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">CAD &amp; 3D Modelling</h4>
+                    <ul className="list-disc pl-4 m-0 space-y-1">
+                      {['AutoCAD', 'Rhinoceros 3D', 'Autodesk Maya', 'ZBrush'].map(s => <li key={s}>{s}</li>)}
+                    </ul>
+                  </div>
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">Rendering &amp; Visualisation</h4>
+                      <ul className="list-disc pl-4 m-0 space-y-1">
+                        {['Twinmotion', 'Unreal Engine'].map(s => <li key={s}>{s}</li>)}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">Graphic &amp; Interface Design</h4>
+                      <ul className="list-disc pl-4 m-0 space-y-1">
+                        {['Adobe Illustrator', 'Canva', 'Figma'].map(s => <li key={s}>{s}</li>)}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
               <div className="md:col-span-4 bg-g2 text-ivory p-6 border-0">
                 <h3 className="text-2xl mb-4 text-ivory">Achievement</h3>
