@@ -438,12 +438,17 @@ export default function App() {
             />
           </section>
 
-          <section id="cv" className="sticky-section z-20 min-h-screen flex flex-col justify-center rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5" style={{ backgroundColor: '#E2B549' }}>
-            <div className="flex justify-between items-end flex-wrap gap-6">
-              <h2 className="text-[clamp(2rem,5vw,5rem)]">My CV</h2>
-              <a href="/cv.pdf" download className="btn-solid">Download CV (PDF)</a>
+          <section
+            id="cv"
+            className="sticky-section z-20 min-h-screen flex flex-col justify-start rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5"
+            style={{ backgroundColor: '#E2B549', padding: 'clamp(4.25rem, 5vw, 4.75rem) clamp(2rem, 5.5vw, 5.5rem) clamp(2.5rem, 4vw, 3.5rem)' }}
+          >
+            <div className="flex justify-between items-end flex-wrap gap-4">
+              <h2 className="text-[clamp(2.25rem,4.4vw,4rem)] leading-none">My CV</h2>
+              <a href="/cv.pdf" download className="btn-solid" style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>Download CV (PDF)</a>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6 mt-14">
+
+            <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-x-9 gap-y-8 mt-7 content-evenly">
               {/* Education */}
               <div className="md:col-span-3 border-t border-g1 pt-4">
                 <h3 className="text-2xl text-g2" style={{ marginBottom: '0.9rem' }}>Education</h3>
@@ -504,6 +509,7 @@ export default function App() {
                   </div>
                 </div>
               </div>
+
               {/* Skills */}
               <div className="md:col-span-4 border-t border-g1 pt-4">
                 <h3 className="text-2xl text-g2" style={{ marginBottom: '0.85rem' }}>Skills</h3>
@@ -563,10 +569,12 @@ export default function App() {
                   </div>
                 </div>
               </div>
-              <div className="md:col-span-4 bg-g2 text-ivory p-6 border-0">
-                <h3 className="text-2xl mb-4 text-ivory">Achievement</h3>
-                <strong className="font-serif text-[1.7rem] leading-[1.1] block mb-3">6th rank nationally</strong>
-                <p className="max-w-none">Godrej Design Lab Campus Connect, national competition. Developed Helioshield, a smart façade system using modular panels and solar-responsive mechanisms, an innovative solution for urban heat and building performance.</p>
+
+              {/* Achievement */}
+              <div className="md:col-span-4 bg-g2 text-ivory p-6 border-0 self-start">
+                <h3 className="text-2xl text-ivory" style={{ marginBottom: '0.7rem' }}>Achievement</h3>
+                <strong className="font-serif text-[1.65rem] leading-[1.1] block mb-2.5">6th rank nationally</strong>
+                <p className="max-w-none text-[13.5px] leading-[1.5] m-0">Godrej Design Lab Campus Connect, national competition. Developed Helioshield, a smart façade system using modular panels and solar-responsive mechanisms, an innovative solution for urban heat and building performance.</p>
               </div>
             </div>
           </section>
