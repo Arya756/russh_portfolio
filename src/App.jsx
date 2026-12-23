@@ -444,22 +444,65 @@ export default function App() {
               <a href="/cv.pdf" download className="btn-solid">Download CV (PDF)</a>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6 mt-14">
-              <div className="md:col-span-4 border-t border-g1 pt-4">
-                <h3 className="text-2xl mb-4 text-g2">Education</h3>
-                <ul className="list-none m-0 p-0 space-y-4">
-                  <li>Rishihood University<small className="block text-mute text-sm">Bachelor of Design, 2nd year</small></li>
-                  <li>Sita Saran Memorial School<small className="block text-mute text-sm">Class 11–12</small></li>
-                  <li>Kendriya Vidyalaya Harnaut<small className="block text-mute text-sm">Class 1–10</small></li>
+              {/* Education */}
+              <div className="md:col-span-3 border-t border-g1 pt-4">
+                <h3 className="text-2xl text-g2" style={{ marginBottom: '0.9rem' }}>Education</h3>
+                <ul className="list-none m-0 p-0 space-y-5 text-[13.5px] leading-[1.45]">
+                  <li>
+                    <strong className="font-semibold block text-[14px]">Rishihood University</strong>
+                    <span className="block mt-0.5">Bachelor of Design – Interior Architecture</span>
+                    <small className="block text-mute text-[12px] mt-0.5">2025–2028 | Currently pursuing</small>
+                  </li>
+                  <li>
+                    <strong className="font-semibold block text-[14px]">Sita Saran Memorial School</strong>
+                    <small className="block text-mute text-[12.5px] mt-0.5">Senior Secondary Education | Class XI–XII</small>
+                  </li>
+                  <li>
+                    <strong className="font-semibold block text-[14px]">Kendriya Vidyalaya Harnaut</strong>
+                    <small className="block text-mute text-[12.5px] mt-0.5">Secondary Education | Class I–X</small>
+                  </li>
                 </ul>
               </div>
-              <div className="md:col-span-8 border-t border-g1 pt-4">
-                <h3 className="text-2xl mb-4 text-g2">Experience</h3>
-                <ul className="list-none m-0 p-0 space-y-4">
-                  <li>Associate Coordinator Intern, Sargaalaya International Arts & Crafts Festival<small className="block text-mute text-sm">1 month</small></li>
-                  <li>Design Team Member & Stall Exhibitor, Mio Emotion Fest</li>
-                  <li>Head, Hospitality & Social Media Team / POC, DesignX<small className="block text-mute text-sm">Departmental fest</small></li>
-                  <li>Placement Coordinator, Rishihood University</li>
-                </ul>
+
+              {/* Experience & Leadership */}
+              <div className="md:col-span-9 border-t border-g1 pt-4">
+                <h3 className="text-2xl text-g2" style={{ marginBottom: '0.9rem' }}>Experience &amp; Leadership</h3>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-5 text-[13.5px] leading-[1.45]">
+                  <div>
+                    <strong className="font-semibold block text-[14.5px] leading-snug">Associate Coordinator Intern</strong>
+                    <small className="block text-mute text-[12px] mb-1.5 mt-0.5">Sargaalaya International Arts &amp; Crafts Festival | 1 Month</small>
+                    <ul className="list-disc pl-4 m-0 space-y-1">
+                      <li>Managed participant registrations, stall allocation and accommodation arrangements.</li>
+                      <li>Coordinated with artisans and supported guest management, including international visitors.</li>
+                      <li>Assisted with day-to-day event operations in a fast-paced environment.</li>
+                      <li>Monitored sales and helped resolve on-site operational issues.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="font-semibold block text-[14.5px] leading-snug">Head – Hospitality &amp; Social Media Team | Point of Contact</strong>
+                    <small className="block text-mute text-[12px] mb-1.5 mt-0.5">DesignX | Departmental Fest</small>
+                    <ul className="list-disc pl-4 m-0 space-y-1">
+                      <li>Led hospitality and social media activities for the departmental event.</li>
+                      <li>Coordinated with multiple teams to ensure smooth event operations.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="font-semibold block text-[14.5px] leading-snug">Design Team Member &amp; Stall Exhibitor</strong>
+                    <small className="block text-mute text-[12px] mb-1.5 mt-0.5">Mio Emotion Fest</small>
+                    <ul className="list-disc pl-4 m-0 space-y-1">
+                      <li>Contributed to the event&apos;s visual identity and stall setup.</li>
+                      <li>Developed and managed a stall, overseeing its concept and execution.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="font-semibold block text-[14.5px] leading-snug">Placement Coordinator</strong>
+                    <small className="block text-mute text-[12px] mb-1.5 mt-0.5">Rishihood University</small>
+                    <ul className="list-disc pl-4 m-0 space-y-1">
+                      <li>Acted as a liaison between students and the placement team.</li>
+                      <li>Assisted in coordinating internship opportunities and facilitating communication.</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
               <div className="md:col-span-4 border-t border-g1 pt-4">
                 <h3 className="text-2xl mb-4 text-g2">Skills</h3>
