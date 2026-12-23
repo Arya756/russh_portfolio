@@ -3,6 +3,7 @@ import { ReactLenis, useLenis } from 'lenis/react'
 import GlassFolder from './components/ui/glass-folder-cards'
 import LanyardBadge from './components/ui/lanyard-badge'
 import DraftingCursor from './components/ui/drafting-cursor'
+import SoftwareMarquee from './components/ui/software-marquee'
 
 const PROJECTS = [
   {
@@ -440,141 +441,219 @@ export default function App() {
 
           <section
             id="cv"
-            className="sticky-section z-20 min-h-screen flex flex-col justify-start rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5"
-            style={{ backgroundColor: '#E2B549', padding: 'clamp(4.25rem, 5vw, 4.75rem) clamp(2rem, 5.5vw, 5.5rem) clamp(2.5rem, 4vw, 3.5rem)' }}
+            className="sticky-section z-20 min-h-screen flex flex-col justify-between rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5"
+            style={{ backgroundColor: '#E2B549', padding: 'clamp(4.25rem, 5vw, 4.75rem) clamp(1.75rem, 5vw, 4.5rem) clamp(1.5rem, 2.5vw, 2rem)' }}
           >
-            <div className="flex justify-between items-end flex-wrap gap-4">
-              <h2 className="text-[clamp(2.25rem,4.4vw,4rem)] leading-none">My CV</h2>
-              <a href="/cv.pdf" download className="btn-solid" style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>Download CV (PDF)</a>
-            </div>
+            <div className="w-full max-w-[1320px] mx-auto flex-1 flex flex-col justify-between font-mono text-[#23201b]">
+              {/* Top Rule + Hero Header Row */}
+              <div className="border-t border-b border-[#23201b]/30 py-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div className="md:col-span-6 flex items-center gap-4">
+                  <h2
+                    className="text-[clamp(2.8rem,5.2vw,4.5rem)] leading-[0.88] tracking-[-0.03em] text-[#283B2A] m-0"
+                    style={{ fontFamily: "'Duality', 'Jost', sans-serif" }}
+                  >
+                    Ruchita
+                    <br />
+                    Rani
+                  </h2>
+                </div>
 
-            <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-x-9 gap-y-8 mt-7 content-evenly">
-              {/* Education */}
-              <div className="md:col-span-3 border-t border-g1 pt-4">
-                <h3 className="text-2xl text-g2" style={{ marginBottom: '0.9rem' }}>Education</h3>
-                <ul className="list-none m-0 p-0 space-y-5 text-[13.5px] leading-[1.45]">
-                  <li>
-                    <strong className="font-semibold block text-[14px]">Rishihood University</strong>
-                    <span className="block mt-0.5">Bachelor of Design – Interior Architecture</span>
-                    <small className="block text-mute text-[12px] mt-0.5">2025–2028 | Currently pursuing</small>
-                  </li>
-                  <li>
-                    <strong className="font-semibold block text-[14px]">Sita Saran Memorial School</strong>
-                    <small className="block text-mute text-[12.5px] mt-0.5">Senior Secondary Education | Class XI–XII</small>
-                  </li>
-                  <li>
-                    <strong className="font-semibold block text-[14px]">Kendriya Vidyalaya Harnaut</strong>
-                    <small className="block text-mute text-[12.5px] mt-0.5">Secondary Education | Class I–X</small>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Experience & Leadership */}
-              <div className="md:col-span-9 border-t border-g1 pt-4">
-                <h3 className="text-2xl text-g2" style={{ marginBottom: '0.9rem' }}>Experience &amp; Leadership</h3>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-5 text-[13.5px] leading-[1.45]">
-                  <div>
-                    <strong className="font-semibold block text-[14.5px] leading-snug">Associate Coordinator Intern</strong>
-                    <small className="block text-mute text-[12px] mb-1.5 mt-0.5">Sargaalaya International Arts &amp; Crafts Festival | 1 Month</small>
-                    <ul className="list-disc pl-4 m-0 space-y-1">
-                      <li>Managed participant registrations, stall allocation and accommodation arrangements.</li>
-                      <li>Coordinated with artisans and supported guest management, including international visitors.</li>
-                      <li>Assisted with day-to-day event operations in a fast-paced environment.</li>
-                      <li>Monitored sales and helped resolve on-site operational issues.</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <strong className="font-semibold block text-[14.5px] leading-snug">Head – Hospitality &amp; Social Media Team | Point of Contact</strong>
-                    <small className="block text-mute text-[12px] mb-1.5 mt-0.5">DesignX | Departmental Fest</small>
-                    <ul className="list-disc pl-4 m-0 space-y-1">
-                      <li>Led hospitality and social media activities for the departmental event.</li>
-                      <li>Coordinated with multiple teams to ensure smooth event operations.</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <strong className="font-semibold block text-[14.5px] leading-snug">Design Team Member &amp; Stall Exhibitor</strong>
-                    <small className="block text-mute text-[12px] mb-1.5 mt-0.5">Mio Emotion Fest</small>
-                    <ul className="list-disc pl-4 m-0 space-y-1">
-                      <li>Contributed to the event&apos;s visual identity and stall setup.</li>
-                      <li>Developed and managed a stall, overseeing its concept and execution.</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <strong className="font-semibold block text-[14.5px] leading-snug">Placement Coordinator</strong>
-                    <small className="block text-mute text-[12px] mb-1.5 mt-0.5">Rishihood University</small>
-                    <ul className="list-disc pl-4 m-0 space-y-1">
-                      <li>Acted as a liaison between students and the placement team.</li>
-                      <li>Assisted in coordinating internship opportunities and facilitating communication.</li>
-                    </ul>
-                  </div>
+                <div className="md:col-span-6 space-y-2.5">
+                  <p className="font-sans font-medium text-[clamp(1rem,1.45vw,1.25rem)] leading-[1.3] text-[#283B2A] m-0 max-w-none">
+                    I&apos;m an Interior Architecture student designing thoughtful spaces people can use and feel.
+                  </p>
+                  <p className="text-[11.5px] leading-[1.5] text-[#23201b]/80 m-0 max-w-none">
+                    Pursuing B.Des in Interior Architecture at Rishihood University (2025–2028), blending spatial planning, 2D/3D drafting, visualization, and hands-on event leadership. Always open to collaborating —{' '}
+                    <a href="#contact" className="text-[#B93B2B] font-semibold underline decoration-[#B93B2B]/50 underline-offset-2">
+                      let&apos;s connect!
+                    </a>
+                  </p>
                 </div>
               </div>
 
-              {/* Skills */}
-              <div className="md:col-span-4 border-t border-g1 pt-4">
-                <h3 className="text-2xl text-g2" style={{ marginBottom: '0.85rem' }}>Skills</h3>
-                <div className="grid grid-cols-2 gap-5 text-[13.5px] leading-[1.45]">
-                  <div>
-                    <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">Design &amp; Spatial Skills</h4>
-                    <ul className="list-disc pl-4 m-0 space-y-1">
-                      {[
-                        'Spatial planning',
-                        'Concept development',
-                        'Space optimisation',
-                        'Material and finish selection',
-                        'Mood board development',
-                        'Lighting concepts',
-                      ].map(s => <li key={s}>{s}</li>)}
-                    </ul>
+              {/* Middle Row: Skills & Software Pill Tags */}
+              <div className="border-b border-[#23201b]/30 py-4 grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div className="md:col-span-7">
+                  <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.6rem' }}>
+                    Skills (Design, Spatial &amp; Technical)
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      'Spatial planning',
+                      'Concept development',
+                      'Space optimisation',
+                      'Material and finish selection',
+                      'Mood board development',
+                      'Lighting concepts',
+                      '2D drafting',
+                      'Architectural representation',
+                      '3D modelling',
+                      '3D visualisation',
+                      'Physical model making',
+                      'Technical drawing',
+                    ].map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-block px-2.5 py-1 text-[11px] leading-none rounded-[5px] border border-[#23201b]/40 bg-[#fbf7ee]/45 text-[#23201b] font-medium hover:bg-[#283B2A] hover:text-[#fbf7ee] hover:border-[#283B2A] transition-colors"
+                      >
+                        {skill}
+                      </span>
+                    ))}
                   </div>
-                  <div>
-                    <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">Technical Skills</h4>
-                    <ul className="list-disc pl-4 m-0 space-y-1">
-                      {[
-                        '2D drafting',
-                        'Architectural representation',
-                        '3D modelling',
-                        '3D visualisation',
-                        'Physical model making',
-                        'Technical drawing',
-                      ].map(s => <li key={s}>{s}</li>)}
-                    </ul>
-                  </div>
+                </div>
+
+                <div className="md:col-span-5 min-w-0">
+                  <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.45rem' }}>
+                    Software &amp; Digital Tools
+                  </h3>
+                  <SoftwareMarquee />
                 </div>
               </div>
 
-              {/* Software & Digital Tools */}
-              <div className="md:col-span-4 border-t border-g1 pt-4">
-                <h3 className="text-2xl text-g2" style={{ marginBottom: '0.85rem' }}>Software &amp; Digital Tools</h3>
-                <div className="grid grid-cols-2 gap-5 text-[13.5px] leading-[1.45]">
-                  <div>
-                    <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">CAD &amp; 3D Modelling</h4>
-                    <ul className="list-disc pl-4 m-0 space-y-1">
-                      {['AutoCAD', 'Rhinoceros 3D', 'Autodesk Maya', 'ZBrush'].map(s => <li key={s}>{s}</li>)}
-                    </ul>
+              {/* Main Body Row: Experience | Education & Achievement */}
+              <div className="py-5 grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1 items-start">
+                {/* Experience & Leadership */}
+                <div className="lg:col-span-7">
+                  <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.75rem' }}>
+                    Experience &amp; Leadership
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 items-start">
+                    {[
+                      [
+                        {
+                          role: 'Associate Coordinator Intern',
+                          org: 'Sargaalaya International Arts & Crafts Festival | 1 Month',
+                          bullets: [
+                            'Managed participant registrations, stall allocation and accommodation arrangements.',
+                            'Coordinated with artisans and supported guest management, including international visitors.',
+                            'Assisted with day-to-day event operations in a fast-paced environment.',
+                            'Monitored sales and helped resolve on-site operational issues.',
+                          ],
+                        },
+                        {
+                          role: 'Head – Hospitality & Social Media Team | Point of Contact',
+                          org: 'DesignX | Departmental Fest',
+                          bullets: [
+                            'Led hospitality and social media activities for the departmental event.',
+                            'Coordinated with multiple teams to ensure smooth event operations.',
+                          ],
+                        },
+                      ],
+                      [
+                        {
+                          role: 'Design Team Member & Stall Exhibitor',
+                          org: 'Mio Emotion Fest',
+                          bullets: [
+                            "Contributed to the event's visual identity and stall setup.",
+                            'Developed and managed a stall, overseeing its concept and execution.',
+                          ],
+                        },
+                        {
+                          role: 'Placement Coordinator',
+                          org: 'Rishihood University',
+                          bullets: [
+                            'Acted as a liaison between students and the placement team.',
+                            'Assisted in coordinating internship opportunities and facilitating communication.',
+                          ],
+                        },
+                      ],
+                    ].map((col, colIdx) => (
+                      <div key={colIdx} className="flex flex-col space-y-5">
+                        {col.map((item) => (
+                          <div key={item.role} className="flex flex-col">
+                            <strong className="block font-sans text-[12.5px] font-semibold leading-snug text-[#23201b]">
+                              {item.role}
+                            </strong>
+                            <span className="block text-[10.5px] leading-snug text-[#23201b]/70 mt-0.5 mb-1.5">
+                              {item.org}
+                            </span>
+                            <ul className="list-disc pl-4 m-0 space-y-0.5 text-[11px] leading-[1.4] text-[#23201b]/90 font-sans">
+                              {item.bullets.map((b) => (
+                                <li key={b}>{b}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    ))}
                   </div>
-                  <div className="space-y-4">
-                    <div>
-                      <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">Rendering &amp; Visualisation</h4>
-                      <ul className="list-disc pl-4 m-0 space-y-1">
-                        {['Twinmotion', 'Unreal Engine'].map(s => <li key={s}>{s}</li>)}
-                      </ul>
+                </div>
+
+                {/* Education & Achievement */}
+                <div className="lg:col-span-5 space-y-6">
+                  <div>
+                    <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.75rem' }}>
+                      Education
+                    </h3>
+                    <div className="space-y-3.5">
+                      <div className="grid grid-cols-12 gap-x-3">
+                        <span className="col-span-4 text-[10.5px] leading-snug text-[#23201b]/70 pt-0.5">
+                          2025–2028
+                          <br />
+                          Pursuing
+                        </span>
+                        <div className="col-span-8">
+                          <strong className="block font-sans text-[12.5px] font-semibold text-[#23201b]">Rishihood University</strong>
+                          <span className="block font-sans text-[11.5px] text-[#23201b]/85 leading-snug">
+                            Bachelor of Design – Interior Architecture
+                          </span>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-12 gap-x-3">
+                        <span className="col-span-4 text-[10.5px] leading-snug text-[#23201b]/70 pt-0.5">
+                          Class XI–XII
+                        </span>
+                        <div className="col-span-8">
+                          <strong className="block font-sans text-[12.5px] font-semibold text-[#23201b]">Sita Saran Memorial School</strong>
+                          <span className="block font-sans text-[11.5px] text-[#23201b]/85 leading-snug">
+                            Senior Secondary Education
+                          </span>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-12 gap-x-3">
+                        <span className="col-span-4 text-[10.5px] leading-snug text-[#23201b]/70 pt-0.5">
+                          Class I–X
+                        </span>
+                        <div className="col-span-8">
+                          <strong className="block font-sans text-[12.5px] font-semibold text-[#23201b]">Kendriya Vidyalaya Harnaut</strong>
+                          <span className="block font-sans text-[11.5px] text-[#23201b]/85 leading-snug">
+                            Secondary Education
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-sans text-[11.5px] font-semibold uppercase tracking-wider text-g2/80 mb-2">Graphic &amp; Interface Design</h4>
-                      <ul className="list-disc pl-4 m-0 space-y-1">
-                        {['Adobe Illustrator', 'Canva', 'Figma'].map(s => <li key={s}>{s}</li>)}
-                      </ul>
+                  </div>
+
+                  {/* Achievement */}
+                  <div className="border-t border-[#23201b]/20 pt-4">
+                    <div className="grid grid-cols-12 gap-x-3 items-start">
+                      <span className="col-span-4 text-[11.5px] font-semibold text-[#B93B2B] pt-0.5">
+                        Achievement
+                      </span>
+                      <div className="col-span-8">
+                        <strong className="block font-sans text-[13px] font-semibold text-[#283B2A]">
+                          6th rank nationally
+                        </strong>
+                        <p className="font-sans text-[11.5px] leading-[1.45] text-[#23201b]/85 mt-1 m-0 max-w-none">
+                          Godrej Design Lab Campus Connect, national competition. Developed Helioshield, a smart façade system using modular panels and solar-responsive mechanisms, an innovative solution for urban heat and building performance.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Achievement */}
-              <div className="md:col-span-4 bg-g2 text-ivory p-6 border-0 self-start">
-                <h3 className="text-2xl text-ivory" style={{ marginBottom: '0.7rem' }}>Achievement</h3>
-                <strong className="font-serif text-[1.65rem] leading-[1.1] block mb-2.5">6th rank nationally</strong>
-                <p className="max-w-none text-[13.5px] leading-[1.5] m-0">Godrej Design Lab Campus Connect, national competition. Developed Helioshield, a smart façade system using modular panels and solar-responsive mechanisms, an innovative solution for urban heat and building performance.</p>
+              {/* Bottom Rule / Resume Footer Strip */}
+              <div className="border-t border-[#23201b]/30 pt-3 flex items-center justify-between flex-wrap gap-3 text-[11px] text-[#23201b]/75">
+                <span>Ruchita Rani</span>
+                <span className="uppercase tracking-widest">Resume</span>
+                <a
+                  href="/cv.pdf"
+                  download
+                  className="text-[#B93B2B] font-semibold hover:underline underline-offset-2"
+                >
+                  Download CV (PDF) ↗
+                </a>
               </div>
             </div>
           </section>
