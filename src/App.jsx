@@ -464,7 +464,12 @@ export default function App() {
                   </p>
                   <p className="text-[11.5px] leading-[1.5] text-[#23201b]/80 m-0 max-w-none">
                     Pursuing B.Des in Interior Architecture at Rishihood University (2025–2028), blending spatial planning, 2D/3D drafting, visualization, and hands-on event leadership. Always open to collaborating —{' '}
-                    <a href="#contact" className="text-[#B93B2B] font-semibold underline decoration-[#B93B2B]/50 underline-offset-2">
+                    <a
+                      href="https://www.linkedin.com/in/ruchita-rani-52a127311/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#B93B2B] font-semibold underline decoration-[#B93B2B]/50 underline-offset-2"
+                    >
                       let&apos;s connect!
                     </a>
                   </p>
@@ -518,66 +523,66 @@ export default function App() {
                     <h3 className="font-mono text-[12px] font-semibold text-[#283B2A] tracking-wide m-0" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', marginBottom: '0.75rem' }}>
                       Experience &amp; Leadership
                     </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 items-start">
-                    {[
-                      [
-                        {
-                          role: 'Associate Coordinator Intern',
-                          org: 'Sargaalaya International Arts & Crafts Festival | 1 Month',
-                          bullets: [
-                            'Managed participant registrations, stall allocation and accommodation arrangements.',
-                            'Coordinated with artisans and supported guest management, including international visitors.',
-                            'Assisted with day-to-day event operations in a fast-paced environment.',
-                            'Monitored sales and helped resolve on-site operational issues.',
-                          ],
-                        },
-                        {
-                          role: 'Head – Hospitality & Social Media Team | Point of Contact',
-                          org: 'DesignX | Departmental Fest',
-                          bullets: [
-                            'Led hospitality and social media activities for the departmental event.',
-                            'Coordinated with multiple teams to ensure smooth event operations.',
-                          ],
-                        },
-                      ],
-                      [
-                        {
-                          role: 'Design Team Member & Stall Exhibitor',
-                          org: 'Mio Emotion Fest',
-                          bullets: [
-                            "Contributed to the event's visual identity and stall setup.",
-                            'Developed and managed a stall, overseeing its concept and execution.',
-                          ],
-                        },
-                        {
-                          role: 'Placement Coordinator',
-                          org: 'Rishihood University',
-                          bullets: [
-                            'Acted as a liaison between students and the placement team.',
-                            'Assisted in coordinating internship opportunities and facilitating communication.',
-                          ],
-                        },
-                      ],
-                    ].map((col, colIdx) => (
-                      <div key={colIdx} className="flex flex-col space-y-5">
-                        {col.map((item) => (
-                          <div key={item.role} className="flex flex-col">
-                            <strong className="block font-sans text-[12.5px] font-semibold leading-snug text-[#23201b]">
-                              {item.role}
-                            </strong>
-                            <span className="block text-[10.5px] leading-snug text-[#23201b]/70 mt-0.5 mb-1.5">
-                              {item.org}
-                            </span>
-                            <ul className="list-disc pl-4 m-0 space-y-0.5 text-[11px] leading-[1.4] text-[#23201b]/90 font-sans">
-                              {item.bullets.map((b) => (
-                                <li key={b}>{b}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 items-start">
+                      {[
+                        [
+                          {
+                            role: 'Associate Coordinator Intern',
+                            org: 'Sargaalaya International Arts & Crafts Festival | 1 Month',
+                            bullets: [
+                              'Managed participant registrations, stall allocation and accommodation arrangements.',
+                              'Coordinated with artisans and supported guest management, including international visitors.',
+                              'Assisted with day-to-day event operations in a fast-paced environment.',
+                              'Monitored sales and helped resolve on-site operational issues.',
+                            ],
+                          },
+                          {
+                            role: 'Head – Hospitality & Social Media Team | Point of Contact',
+                            org: 'DesignX | Departmental Fest',
+                            bullets: [
+                              'Led hospitality and social media activities for the departmental event.',
+                              'Coordinated with multiple teams to ensure smooth event operations.',
+                            ],
+                          },
+                        ],
+                        [
+                          {
+                            role: 'Design Team Member & Stall Exhibitor',
+                            org: 'Mio Emotion Fest',
+                            bullets: [
+                              "Contributed to the event's visual identity and stall setup.",
+                              'Developed and managed a stall, overseeing its concept and execution.',
+                            ],
+                          },
+                          {
+                            role: 'Placement Coordinator',
+                            org: 'Rishihood University',
+                            bullets: [
+                              'Acted as a liaison between students and the placement team.',
+                              'Assisted in coordinating internship opportunities and facilitating communication.',
+                            ],
+                          },
+                        ],
+                      ].map((col, colIdx) => (
+                        <div key={colIdx} className="flex flex-col space-y-5">
+                          {col.map((item) => (
+                            <div key={item.role} className="flex flex-col">
+                              <strong className="block font-sans text-[12.5px] font-semibold leading-snug text-[#23201b]">
+                                {item.role}
+                              </strong>
+                              <span className="block text-[10.5px] leading-snug text-[#23201b]/70 mt-0.5 mb-1.5">
+                                {item.org}
+                              </span>
+                              <ul className="list-disc pl-4 m-0 space-y-0.5 text-[11px] leading-[1.4] text-[#23201b]/90 font-sans">
+                                {item.bullets.map((b) => (
+                                  <li key={b}>{b}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                   <div className="cv-download-link mt-6 mb-4 flex justify-start">
                     <a
