@@ -31,7 +31,7 @@ body {
   font-weight: 300;
   font-size: 0.95rem;
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 h1, h2, h3 { font-family: "Duality", "Jost", system-ui, sans-serif; font-weight: normal; line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
 p { margin: 0 0 1em; max-width: 62ch; }
