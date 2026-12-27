@@ -221,8 +221,8 @@ const PROJECT_BG_COLORS = [
   '#A8B598',
   '#D8BC88',
   '#B7A9BC',
-  '#BE7544',
-  '#AE704A',
+  '#C7A38A',
+  '#9EAFB8',
 ]
 
 function getSectionScrollTop(id) {
