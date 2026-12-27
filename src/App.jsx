@@ -3,7 +3,7 @@ import { ReactLenis, useLenis } from 'lenis/react'
 import LanyardBadge from './components/ui/lanyard-badge'
 import DraftingCursor from './components/ui/drafting-cursor'
 import SoftwareMarquee from './components/ui/software-marquee'
-import GlassFolder from './components/ui/glass-folder-cards'
+import InteractiveSelector from './components/ui/interactive-selector'
 
 const PROJECTS = [
   {
@@ -736,23 +736,14 @@ export default function App() {
                         <h2 className="text-[clamp(2rem,4.5vw,4.25rem)] leading-[0.98]">{p.title}</h2>
                         <p className="mt-2 text-ink/80 font-sans text-sm md:text-base">{p.sub}</p>
                       </div>
-                      <p className="font-mono text-xs tracking-widest uppercase text-ink/80">Hover to lean · Click to open</p>
+                      <p className="font-mono text-xs tracking-widest uppercase text-ink/80">Click to expand · Click active to open</p>
                     </div>
 
                     <div className="flex-1 flex items-center justify-center py-4">
-                      <GlassFolder
-                        label={p.title}
-                        meta={p.sub}
-                        art={p.art}
-                        seed={p.seed}
-                        image={p.image}
-                        files={p.files}
-                        action="none"
-                        appearDelay={100}
-                        width={280}
-                        folderColor="#ffee9b"
-                        onFileSelect={(file, index, projectTitle) => {
-                          setPreviewFile({ ...file, projectTitle: projectTitle || p.title })
+                      <InteractiveSelector
+                        items={p.files}
+                        onSelect={(file) => {
+                          setPreviewFile({ ...file, projectTitle: p.title })
                         }}
                       />
                     </div>
