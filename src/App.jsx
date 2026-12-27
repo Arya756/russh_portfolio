@@ -81,10 +81,27 @@ const PROJECTS = [
     art: "none",
     seed: 7,
     files: [
-      { name: "Heritage Envelope", meta: "Structural Retention" },
-      { name: "Interior Joinery", meta: "Custom Millwork" },
-      { name: "Atmospheric Lighting", meta: "Lux Calculations" },
-      { name: "Material Board.pdf", meta: "PDF · 6.1 MB", image: "/projects/adaptive-reuse.jpg" },
+      {
+        name: "Heritage Envelope",
+        meta: "Structural Retention",
+        cover: "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Interior Joinery",
+        meta: "Custom Millwork",
+        cover: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Atmospheric Lighting",
+        meta: "Lux Calculations",
+        cover: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Material Board.pdf",
+        meta: "PDF · 6.1 MB",
+        cover: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80",
+        image: "/projects/adaptive-reuse.jpg",
+      },
     ],
   },
   {
@@ -93,10 +110,27 @@ const PROJECTS = [
     art: "none",
     seed: 23,
     files: [
-      { name: "Stall Spatial Plan", meta: "Visitor Flow" },
-      { name: "Visual Identity", meta: "Graphics & Signage" },
-      { name: "Fabrication Specs", meta: "Modular Framing" },
-      { name: "Exhibition Deck.pdf", meta: "PDF · 7.8 MB", image: "/projects/mio-emotion.jpg" },
+      {
+        name: "Stall Spatial Plan",
+        meta: "Visitor Flow",
+        cover: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Visual Identity",
+        meta: "Graphics & Signage",
+        cover: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Fabrication Specs",
+        meta: "Modular Framing",
+        cover: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Exhibition Deck.pdf",
+        meta: "PDF · 7.8 MB",
+        cover: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80",
+        image: "/projects/mio-emotion.jpg",
+      },
     ],
   },
   {
