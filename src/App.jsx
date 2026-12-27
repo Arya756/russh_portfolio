@@ -13,6 +13,26 @@ const PROJECTS = [
     seed: 42,
     files: [
       {
+        name: "Apartment No. 172 — Presentation",
+        meta: "Residential Interior · 11 Slides",
+        cover: "/projects/apartment-172/slide-1.jpg",
+        image: "/projects/apartment-172/slide-1.jpg",
+        pdfUrl: "/projects/apartment-172/presentation.pdf",
+        pages: [
+          "/projects/apartment-172/slide-1.jpg",
+          "/projects/apartment-172/slide-2.jpg",
+          "/projects/apartment-172/slide-3.jpg",
+          "/projects/apartment-172/slide-4.jpg",
+          "/projects/apartment-172/slide-5.jpg",
+          "/projects/apartment-172/slide-6.jpg",
+          "/projects/apartment-172/slide-7.jpg",
+          "/projects/apartment-172/slide-8.jpg",
+          "/projects/apartment-172/slide-9.jpg",
+          "/projects/apartment-172/slide-10.jpg",
+          "/projects/apartment-172/slide-11.jpg",
+        ],
+      },
+      {
         name: "System Overview",
         meta: "Façade Mechanism",
         cover: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
@@ -22,22 +42,7 @@ const PROJECTS = [
         meta: "Daylight Studies",
         cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
       },
-      {
-        name: "Apartment No. 172.pdf",
-        meta: "Residential Design · 7 Pages",
-        cover: "/projects/project-2/cover.jpg",
-        image: "/projects/project-2/cover.jpg",
-        pdfUrl: "/projects/project-2/deck.pdf",
-        pages: [
-          "/projects/project-2/page-1.jpg",
-          "/projects/project-2/page-2.jpg",
-          "/projects/project-2/page-3.jpg",
-          "/projects/project-2/page-4.jpg",
-          "/projects/project-2/page-5.jpg",
-          "/projects/project-2/page-6.jpg",
-          "/projects/project-2/page-7.jpg",
-        ],
-      },
+
       {
         name: "Competition Deck.pdf",
         meta: "Helioshield Façade · Finalist",
