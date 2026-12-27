@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { ReactLenis, useLenis } from 'lenis/react'
-import GlassFolder from './components/ui/glass-folder-cards'
 import LanyardBadge from './components/ui/lanyard-badge'
 import DraftingCursor from './components/ui/drafting-cursor'
 import SoftwareMarquee from './components/ui/software-marquee'
+import GlassFolder from './components/ui/glass-folder-cards'
 
 const PROJECTS = [
   {
@@ -115,15 +115,16 @@ const ABOUT_DOODLES = [
   { src: "/doodles/trimmed/bv.png", style: { top: "74%", right: "32%", width: "clamp(36px, 3.9vw, 58px)", transform: "rotate(24deg)" }, className: "hidden lg:block" },
 ]
 
+const SECTION_IDS = ['home', 'about', 'cv', 'projects', 'contact']
+
 function getSectionScrollTop(id) {
-  const sectionIds = ['home', 'about', 'cv', 'projects', 'contact']
   const cleanId = id.replace('#', '').toLowerCase()
-  const index = sectionIds.indexOf(cleanId)
+  const index = SECTION_IDS.indexOf(cleanId)
   if (index <= 0) return 0
 
   let top = 0
   for (let i = 0; i < index; i++) {
-    const el = document.getElementById(sectionIds[i])
+    const el = document.getElementById(SECTION_IDS[i])
     if (el) {
       top += el.offsetHeight
     }
@@ -132,13 +133,13 @@ function getSectionScrollTop(id) {
 }
 
 function SectionScrollEffects() {
-  const updateFades = () => {
-    const sectionIds = ['home', 'about', 'cv', 'projects', 'contact']
+  const updateEffects = () => {
     const windowHeight = window.innerHeight
 
-    for (let i = 0; i < sectionIds.length - 1; i++) {
-      const currentEl = document.getElementById(sectionIds[i])
-      const nextEl = document.getElementById(sectionIds[i + 1])
+    // Section opacity fades as next section slides up
+    for (let i = 0; i < SECTION_IDS.length - 1; i++) {
+      const currentEl = document.getElementById(SECTION_IDS[i])
+      const nextEl = document.getElementById(SECTION_IDS[i + 1])
       if (!currentEl || !nextEl) continue
 
       const nextRect = nextEl.getBoundingClientRect()
@@ -148,17 +149,52 @@ function SectionScrollEffects() {
       currentEl.style.opacity = progress.toFixed(3)
       currentEl.style.pointerEvents = progress < 0.05 ? 'none' : 'auto'
     }
+
+    // Horizontal sticky-tab reveal for the #projects runway
+    const projectsEl = document.getElementById('projects')
+    const progressEl = document.getElementById('projects-progress-bar')
+    if (projectsEl) {
+      const rect = projectsEl.getBoundingClientRect()
+      const maxScroll = Math.max(1, projectsEl.offsetHeight - windowHeight)
+      const progress = Math.max(0, Math.min(1, -rect.top / maxScroll))
+      const stage = progress * (PROJECTS.length - 1)
+
+      for (let i = 0; i < PROJECTS.length; i++) {
+        const panel = document.getElementById(`project-panel-${i}`)
+        if (!panel) continue
+
+        if (i === 0) {
+          panel.style.transform = 'translate3d(0, 0, 0)'
+        } else {
+          const enter = Math.max(0, Math.min(1, stage - (i - 1)))
+          panel.style.transform = `translate3d(${((1 - enter) * 100).toFixed(3)}vw, 0, 0)`
+        }
+
+        if (i < PROJECTS.length - 1) {
+          const cover = Math.max(0, Math.min(1, stage - i))
+          panel.style.opacity = (1 - cover).toFixed(3)
+          panel.style.pointerEvents = cover > 0.95 ? 'none' : 'auto'
+        } else {
+          panel.style.opacity = '1'
+          panel.style.pointerEvents = stage >= PROJECTS.length - 2 ? 'auto' : 'none'
+        }
+      }
+
+      if (progressEl) {
+        progressEl.style.transform = `scaleX(${Math.max(0.04, progress).toFixed(4)})`
+      }
+    }
   }
 
-  useLenis(updateFades)
+  useLenis(updateEffects)
 
   useEffect(() => {
-    updateFades()
-    window.addEventListener('scroll', updateFades, { passive: true })
-    window.addEventListener('resize', updateFades)
+    updateEffects()
+    window.addEventListener('scroll', updateEffects, { passive: true })
+    window.addEventListener('resize', updateEffects)
     return () => {
-      window.removeEventListener('scroll', updateFades)
-      window.removeEventListener('resize', updateFades)
+      window.removeEventListener('scroll', updateEffects)
+      window.removeEventListener('resize', updateEffects)
     }
   }, [])
 
@@ -663,35 +699,82 @@ export default function App() {
             </div>
           </section>
 
-          <section id="projects" className="sticky-section z-30 min-h-screen flex flex-col justify-center rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5" style={{ backgroundColor: '#FD892B', padding: 'clamp(2.5rem,5vw,4rem) clamp(2.5rem,8vw,8rem)' }}>
-            <div className="flex justify-between items-end gap-8 flex-wrap">
-              <div>
-                <h2 className="text-[clamp(2rem,5vw,5rem)]">Projects</h2>
-                <p className="max-w-[42ch] mt-2 text-ink/80">Selected academic, competition and exhibition work. Hover to lean a folder, click to explore its sheets.</p>
+          {/* Projects Horizontal Sticky-Tab Runway */}
+          <div
+            id="projects"
+            className="relative z-30"
+            style={{ height: `${PROJECTS.length * 100}vh` }}
+          >
+            <div
+              className="sticky top-0 h-screen w-full overflow-hidden rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5"
+              style={{ backgroundColor: '#FD892B' }}
+            >
+              <div className="relative h-full w-full">
+                {PROJECTS.map((p, i) => (
+                  <section
+                    key={p.title}
+                    id={`project-panel-${i}`}
+                    className={`absolute inset-0 w-full h-full flex flex-col justify-between will-change-[transform,opacity] ${
+                      i > 0
+                        ? 'rounded-l-2xl md:rounded-l-[2.5rem] shadow-[-12px_0_40px_rgba(0,0,0,0.18)] border-l border-black/10'
+                        : ''
+                    }`}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      backgroundColor: '#FD892B',
+                      zIndex: 10 + i,
+                      transform: i === 0 ? 'translate3d(0, 0, 0)' : 'translate3d(100vw, 0, 0)',
+                      padding: 'clamp(4rem, 5vw, 4.75rem) clamp(2rem, 6vw, 6rem) clamp(1.75rem, 3vw, 2.5rem)',
+                    }}
+                  >
+                    <div className="flex justify-between items-end gap-8 flex-wrap">
+                      <div>
+                        <span className="font-mono text-xs tracking-[0.2em] uppercase text-ink/70 block mb-2">
+                          Project {String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+                        </span>
+                        <h2 className="text-[clamp(2rem,4.5vw,4.25rem)] leading-[0.98]">{p.title}</h2>
+                        <p className="mt-2 text-ink/80 font-sans text-sm md:text-base">{p.sub}</p>
+                      </div>
+                      <p className="font-mono text-xs tracking-widest uppercase text-ink/80">Hover to lean · Click to open</p>
+                    </div>
+
+                    <div className="flex-1 flex items-center justify-center py-4">
+                      <GlassFolder
+                        label={p.title}
+                        meta={p.sub}
+                        art={p.art}
+                        seed={p.seed}
+                        image={p.image}
+                        files={p.files}
+                        action="none"
+                        appearDelay={100}
+                        width={280}
+                        folderColor="#ffee9b"
+                        onFileSelect={(file, index, projectTitle) => {
+                          setPreviewFile({ ...file, projectTitle: projectTitle || p.title })
+                        }}
+                      />
+                    </div>
+
+                    <div className="flex justify-between items-center font-mono text-[11px] uppercase tracking-widest text-ink/60 border-t border-black/10 pt-3">
+                      <span>{p.title}</span>
+                      <span>{i < PROJECTS.length - 1 ? 'Scroll for next project →' : 'Scroll to contact ↓'}</span>
+                    </div>
+                  </section>
+                ))}
               </div>
-              <p className="font-mono text-xs tracking-widest uppercase text-ink">Hover to lean · Click to open</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-7 justify-items-center mt-6">
-              {PROJECTS.map((p, i) => (
-                <GlassFolder
-                  key={p.title}
-                  label={p.title}
-                  meta={p.sub}
-                  art={p.art}
-                  seed={p.seed}
-                  image={p.image}
-                  files={p.files}
-                  action="none"
-                  appearDelay={i * 90}
-                  width={250}
-                  folderColor="#ffee9b"
-                  onFileSelect={(file, index, projectTitle) => {
-                    setPreviewFile({ ...file, projectTitle: projectTitle || p.title })
-                  }}
+
+              {/* Subtle bottom horizontal scroll progress bar */}
+              <div className="absolute bottom-0 inset-x-0 h-[3px] bg-black/10 pointer-events-none z-30">
+                <div
+                  id="projects-progress-bar"
+                  className="h-full bg-[#35302a]/70 origin-left"
+                  style={{ transform: 'scaleX(0.04)' }}
                 />
-              ))}
+              </div>
             </div>
-          </section>
+          </div>
 
           <section id="contact" className="sticky-section z-40 min-h-screen flex flex-col justify-between rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.22)] border-t border-white/10 text-ivory" style={{ backgroundColor: '#9E6B50' }}>
             <h2 className="text-[clamp(2rem,5vw,5rem)] text-ivory">Have an idea? Let's create something meaningful.</h2>
