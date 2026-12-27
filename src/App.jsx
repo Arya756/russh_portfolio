@@ -33,6 +33,22 @@ const PROJECTS = [
         ],
       },
       {
+        name: "Helio Shield — Competition Deck",
+        meta: "Godrej Design Lab · 7 Slides",
+        cover: "/projects/helioshield/thumbnail.jpg",
+        image: "/projects/helioshield/slide-1.jpg",
+        pdfUrl: "/projects/helioshield/deck.pdf",
+        pages: [
+          "/projects/helioshield/slide-1.jpg",
+          "/projects/helioshield/slide-2.jpg",
+          "/projects/helioshield/slide-3.jpg",
+          "/projects/helioshield/slide-4.jpg",
+          "/projects/helioshield/slide-5.jpg",
+          "/projects/helioshield/slide-6.jpg",
+          "/projects/helioshield/slide-7.jpg",
+        ],
+      },
+      {
         name: "System Overview",
         meta: "Façade Mechanism",
         cover: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
@@ -41,13 +57,6 @@ const PROJECTS = [
         name: "Solar Simulation",
         meta: "Daylight Studies",
         cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      },
-
-      {
-        name: "Competition Deck.pdf",
-        meta: "Helioshield Façade · Finalist",
-        cover: "/projects/helioshield/cover.jpg",
-        image: "/projects/helioshield/board.png",
       },
     ],
   },
