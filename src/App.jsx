@@ -220,8 +220,8 @@ const PROJECT_BG_COLORS = [
   '#FD892B',
   '#ED8431',
   '#DD7F37',
-  '#FD892B',
-  '#FD892B',
+  '#CE7A3E',
+  '#BE7544',
   '#FD892B',
 ]
 
