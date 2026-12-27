@@ -216,6 +216,15 @@ const ABOUT_DOODLES = [
 
 const SECTION_IDS = ['home', 'about', 'cv', 'projects', 'contact']
 
+const PROJECT_BG_COLORS = [
+  '#FD892B',
+  '#FD892B',
+  '#FD892B',
+  '#FD892B',
+  '#FD892B',
+  '#FD892B',
+]
+
 function getSectionScrollTop(id) {
   const cleanId = id.replace('#', '').toLowerCase()
   const index = SECTION_IDS.indexOf(cleanId)
@@ -821,7 +830,7 @@ export default function App() {
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      backgroundColor: '#FD892B',
+                      backgroundColor: PROJECT_BG_COLORS[i % PROJECT_BG_COLORS.length],
                       zIndex: 10 + i,
                       transform: i === 0 ? 'translate3d(0, 0, 0)' : 'translate3d(100vw, 0, 0)',
                       padding: 'clamp(4rem, 5vw, 4.75rem) clamp(2rem, 6vw, 6rem) clamp(1.75rem, 3vw, 2.5rem)',
