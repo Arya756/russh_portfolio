@@ -139,10 +139,27 @@ const PROJECTS = [
     art: "none",
     seed: 88,
     files: [
-      { name: "Microclimate Court", meta: "Passive Cooling" },
-      { name: "Custom Earthware", meta: "Artisan Elements" },
-      { name: "Native Flora Guide", meta: "Spec Sheet" },
-      { name: "Spatial Renders.pdf", meta: "PDF · 9.5 MB", image: "/projects/biophilic-sanctuary.jpg" },
+      {
+        name: "Microclimate Court",
+        meta: "Passive Cooling",
+        cover: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Custom Earthware",
+        meta: "Artisan Elements",
+        cover: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Native Flora Guide",
+        meta: "Spec Sheet",
+        cover: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Spatial Renders.pdf",
+        meta: "PDF · 9.5 MB",
+        cover: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+        image: "/projects/biophilic-sanctuary.jpg",
+      },
     ],
   },
   {
@@ -151,10 +168,27 @@ const PROJECTS = [
     art: "none",
     seed: 14,
     files: [
-      { name: "Spatial Curation", meta: "Stage & Galleries" },
-      { name: "Wayfinding Grid", meta: "Signage & Print" },
-      { name: "Event Retrospective", meta: "Photography" },
-      { name: "Production Deck.pdf", meta: "PDF · 4.8 MB", image: "/projects/designx-pavilion.jpg" },
+      {
+        name: "Spatial Curation",
+        meta: "Stage & Galleries",
+        cover: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Wayfinding Grid",
+        meta: "Signage & Print",
+        cover: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Event Retrospective",
+        meta: "Photography",
+        cover: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Production Deck.pdf",
+        meta: "PDF · 4.8 MB",
+        cover: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80",
+        image: "/projects/designx-pavilion.jpg",
+      },
     ],
   },
 ]
