@@ -217,7 +217,7 @@ const ABOUT_DOODLES = [
 const SECTION_IDS = ['home', 'about', 'cv', 'projects', 'contact']
 
 const PROJECT_BG_COLORS = [
-  '#FD892B',
+  '#C98262',
   '#ED8431',
   '#DD7F37',
   '#CE7A3E',
@@ -815,7 +815,7 @@ export default function App() {
           >
             <div
               className="sticky top-0 h-screen w-full overflow-hidden rounded-t-2xl md:rounded-t-[2.5rem] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] border-t border-black/5"
-              style={{ backgroundColor: '#FD892B' }}
+              style={{ backgroundColor: '#C98262' }}
             >
               <div className="relative h-full w-full">
                 {PROJECTS.map((p, i) => (
