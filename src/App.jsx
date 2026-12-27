@@ -12,11 +12,20 @@ const PROJECTS = [
     art: "none",
     seed: 42,
     files: [
-      { name: "System Overview", meta: "Façade Mechanism" },
-      { name: "Solar Simulation", meta: "Daylight Studies" },
+      {
+        name: "System Overview",
+        meta: "Façade Mechanism",
+        cover: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Solar Simulation",
+        meta: "Daylight Studies",
+        cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      },
       {
         name: "Apartment No. 172.pdf",
         meta: "Residential Design · 7 Pages",
+        cover: "/projects/project-2/cover.jpg",
         image: "/projects/project-2/cover.jpg",
         pdfUrl: "/projects/project-2/deck.pdf",
         pages: [
@@ -29,7 +38,12 @@ const PROJECTS = [
           "/projects/project-2/page-7.jpg",
         ],
       },
-      { name: "Competition Deck.pdf", meta: "Helioshield Façade · Finalist", image: "/projects/helioshield/board.png" },
+      {
+        name: "Competition Deck.pdf",
+        meta: "Helioshield Façade · Finalist",
+        cover: "/projects/helioshield/cover.jpg",
+        image: "/projects/helioshield/board.png",
+      },
     ],
   },
   {
@@ -38,10 +52,27 @@ const PROJECTS = [
     art: "none",
     seed: 19,
     files: [
-      { name: "Site Mapping", meta: "Circulation Flow" },
-      { name: "Zoning & Section", meta: "Scale 1:50" },
-      { name: "Physical Scale Model", meta: "Basswood & Acrylic" },
-      { name: "Studio Review.pdf", meta: "PDF · 5.2 MB", image: "/projects/spatial-intervention.jpg" },
+      {
+        name: "Site Mapping",
+        meta: "Circulation Flow",
+        cover: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Zoning & Section",
+        meta: "Scale 1:50",
+        cover: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Physical Scale Model",
+        meta: "Basswood & Acrylic",
+        cover: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+      },
+      {
+        name: "Studio Review.pdf",
+        meta: "PDF · 5.2 MB",
+        cover: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+        image: "/projects/spatial-intervention.jpg",
+      },
     ],
   },
   {
