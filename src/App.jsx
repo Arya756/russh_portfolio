@@ -219,7 +219,7 @@ const SECTION_IDS = ['home', 'about', 'cv', 'projects', 'contact']
 const PROJECT_BG_COLORS = [
   '#C98262',
   '#A8B598',
-  '#DD7F37',
+  '#D8BC88',
   '#CE7A3E',
   '#BE7544',
   '#AE704A',
