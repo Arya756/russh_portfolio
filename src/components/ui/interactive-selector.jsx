@@ -30,12 +30,7 @@ const FALLBACK_GRADIENTS = [
 ]
 
 export default function InteractiveSelector({ items = [], onSelect }) {
-  // Default active to the last item if it has an image (usually the main deck), else 0
-  const initialIndex = Math.max(
-    0,
-    items.findIndex((it) => Boolean(it.image))
-  )
-  const [activeIndex, setActiveIndex] = useState(initialIndex)
+  const [activeIndex, setActiveIndex] = useState(0)
   const [animatedOptions, setAnimatedOptions] = useState([])
 
   useEffect(() => {
